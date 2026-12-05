@@ -46,7 +46,8 @@
       <tr><td>Texturas (.ytd, BC1–BC7)</td><td class="ok">feito</td><td>Visualizador de texturas</td></tr>
       <tr><td>Colisões do mapa (terreno, estradas, edifícios)</td><td class="ok">feito (5.1)</td><td>Meu CodeWalkerVI 3D</td></tr>
       <tr><td>Arquétipos (ITYP) e entidades de interiores</td><td class="wip">descodificado em parte (5.2)</td><td>em curso</td></tr>
-      <tr><td>Colocação das entidades no mundo exterior</td><td class="wip">em investigação</td><td>—</td></tr>
+      <tr><td>Colocação das entidades no mundo exterior</td><td class="ok">leitura feita (5.3)</td><td>CodeWalkerVI 3D (cubos laranja, clique = info)</td></tr>
+      <tr><td>Gravar entidades novas no mapa do jogo</td><td class="wip">próximo passo</td><td>—</td></tr>
       <tr><td>Animações (clips)</td><td class="wip">os ficheiros abrem; formato por descodificar</td><td>—</td></tr>
       <tr><td>Ray tracing (BVH do Xbox)</td><td class="wip">só caixas</td><td>Visualizador</td></tr>
     </table>
@@ -113,7 +114,10 @@ Polígono:  byte 3 = tipo   0 → triângulo (3 índices u16 em +4)   3 → caix
 +0x20 arquétipo (MurmurHash 64 do nome do modelo)
 +0x38 posição (x, y, z)     +0x48 flags
 +0x54 escala XY  +0x58 escala Z  +0x5C pai (-1)  +0x60 distância LOD (-1 = por defeito)</pre>
-    <div class="src">Fonte: o OpenVI procurou em todo o <code>levels.rpf</code> os hashes dos nomes de props conhecidos (<code>--find-hash</code>) e encontrou-os em listas com passo de 0x90 bytes; o padrão (quaternião unitário, escala 1/1, pai -1, LOD -1) corresponde ao <code>CEntityDef</code> do GTA V descrito no CodeWalker. A procura das listas do mundo exterior (<code>--entities</code>) está a decorrer.</div>
+    <div class="src">Fonte: o OpenVI procurou em todo o <code>levels.rpf</code> os hashes dos nomes de props conhecidos (<code>--find-hash</code>) e encontrou-os em listas com passo de 0x90 bytes; o padrão (quaternião unitário, escala 1/1, pai -1, LOD -1) corresponde ao <code>CEntityDef</code> do GTA V descrito no CodeWalker.</div>
+    <h3>Mundo exterior (equivalente às .ymap)</h3>
+    <p>Recursos <code>.rsc</code> pequenos (50–130 KB, sem memória gráfica) dentro dos .rpf interiores do <code>levels.rpf</code> (ex.: <code>levels.rpf/row_00250/…</code>, <code>row_00580/…</code>). Na memória de sistema: dicionário <code>0DRP</code> em +0x10, ponteiros em +0x28…+0x50 e a <b>lista de entidades começa em +0x60</b>, com o mesmo registo de 0x90 bytes, agora com posições do mundo (ex.: 532 entidades num quadrado de 512 m). O arquétipo de cada entidade é o hash do recurso com o mesmo nome (encontrado, por ex., em <code>core_bvh4.rpf</code>).</p>
+    <div class="src">Fonte: <code>OpenVI.exe --find-hash … --entities</code> sobre o <code>levels.rpf</code> inteiro (50 000 ficheiros com registos; os que têm coordenadas do mundo começam todos em +0x60), confirmado ao abrir três ficheiros e ao ligar os hashes ao índice de recursos.</div>
   </section>
 
   <section id="audio">
