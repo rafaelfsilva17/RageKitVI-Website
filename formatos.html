@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVI — formatos do GTA VI e de onde vem cada informação</title>
+<style>
+  :root{--bg:#1b1b1f;--page:#232329;--panel:#2b2b33;--line:#3a3a44;--fg:#e9e9ee;--muted:#a3a3b0;--accent:#e2458a;--accent2:#f59e42;--link:#7cc4ff;--ok:#7bd88f;--wip:#f5c542}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Segoe UI",system-ui,sans-serif}
+  a{color:var(--link)}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+  h1{margin:0 0 4px;font-size:30px}
+  .sub{color:var(--muted);margin-bottom:22px}
+  nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+  nav a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;color:var(--fg);text-decoration:none;font-size:14px}
+  section{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:18px}
+  h2{margin:0 0 10px;font-size:21px}
+  h3{color:var(--accent2);font-size:16px;margin:16px 0 6px}
+  code,pre{font-family:Consolas,monospace;font-size:13px}
+  pre{background:#141418;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .ok{color:var(--ok)} .wip{color:var(--wip)}
+  .src{color:var(--muted);font-size:13px;border-left:3px solid var(--accent);padding-left:10px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Formatos do GTA VI</h1>
+  <div class="sub">O que já se sabe sobre os ficheiros do jogo (versão Xbox 1.0.2.1), como o OpenVI os lê e <b>onde foi encontrada cada informação</b>. Atualizado a 5 de dezembro de 2026 (OpenVI 5.2). <a href="index.html">← voltar ao site</a></div>
+  <nav>
+    <a href="#estado">Estado</a><a href="#rpf">RPF9</a><a href="#nomes">Nomes e hashes</a><a href="#recursos">Recursos (RSC9)</a>
+    <a href="#modelos">Modelos 3D</a><a href="#colisoes">Colisões / mapa</a><a href="#mapa">Colocação de objetos</a><a href="#audio">Áudio e rádio</a>
+    <a href="#mods">Mods</a><a href="#fontes">Fontes</a>
+  </nav>
+
+  <section id="estado">
+    <h2>Estado</h2>
+    <table>
+      <tr><th>Parte</th><th>Estado</th><th>No OpenVI</th></tr>
+      <tr><td>Abrir .rpf (índice cifrado, nomes, compressão)</td><td class="ok">feito</td><td>Explorador, pesquisa</td></tr>
+      <tr><td>Gravar .rpf (cópias, qualquer tamanho, .rpf dentro de .rpf)</td><td class="ok">feito (5.1)</td><td>Editar (mod) › Guardar mod</td></tr>
+      <tr><td>Modelos (.ydr/.ydd/.yft), peds, cabeças, roupas, props</td><td class="ok">ver e editar vértices</td><td>Visualizador 3D</td></tr>
+      <tr><td>Texturas (.ytd, BC1–BC7)</td><td class="ok">feito</td><td>Visualizador de texturas</td></tr>
+      <tr><td>Colisões do mapa (terreno, estradas, edifícios)</td><td class="ok">feito (5.1)</td><td>Meu CodeWalkerVI 3D</td></tr>
+      <tr><td>Arquétipos (ITYP) e entidades de interiores</td><td class="wip">descodificado em parte (5.2)</td><td>em curso</td></tr>
+      <tr><td>Colocação das entidades no mundo exterior</td><td class="wip">em investigação</td><td>—</td></tr>
+      <tr><td>Animações (clips)</td><td class="wip">os ficheiros abrem; formato por descodificar</td><td>—</td></tr>
+      <tr><td>Ray tracing (BVH do Xbox)</td><td class="wip">só caixas</td><td>Visualizador</td></tr>
+    </table>
+  </section>
+
+  <section id="rpf">
+    <h2>RPF9 (arquivos)</h2>
+    <p>Cabeçalho de 0x40 bytes com a assinatura <code>RPF9</code>; o índice (TOC) começa em 0x40 e está cifrado com uma cifra de tabelas (AES "white-box") em modo CBC. O OpenVI decifra com as chaves do executável e, desde a 5.1, também <b>volta a cifrar</b>: o índice que o OpenVI gera é igual byte a byte ao original.</p>
+    <h3>Registos do índice</h3>
+    <pre>Ficheiro (24 B):  [unidades u32][flags u32 (bit0 = bit 32 do offset)][guardado/16 u64][tamanho real u64]   offset = unidades*16
+Recurso  (20 B):  [sistema u32][flags u32 (gráficos = flags &amp; ~0xFF)][guardado/16 u32][offset/16 u32]</pre>
+    <p>Os dados podem vir em zlib ou em blocos de 64 KB guardados sem compressão (alinhados a 16). Os recursos guardam dois fluxos: sistema e gráficos. A tabela de nomes fica no fim do ficheiro.</p>
+    <div class="src">Fonte: análise dos próprios .rpf (comparação de muitos registos com os tamanhos reais) e do <code>game_scarlett_master.exe</code> com o rea (funções de leitura do índice). A cifra foi invertida algebricamente (cada tabela é afim em GF(2)) e verificada em 200/200 blocos e nos .rpf reais.</div>
+  </section>
+
+  <section id="nomes">
+    <h2>Nomes e hashes</h2>
+    <ul>
+      <li>Recursos (modelos, texturas…): <b>MurmurHash3 x64 128 (semente 0), 64 bits baixos</b> do nome em minúsculas. Ex.: <code>row_00001_018C809C80C5AD2A.ydd</code> = <code>cs_dj_liquid_wilson_head_mr1_afr_000_m_full</code>.</li>
+      <li>Outros ficheiros: <b>joaat</b> (Jenkins one-at-a-time) do caminho.</li>
+      <li>Os nomes reais vêm de texto que está dentro dos próprios ficheiros do jogo (XML, metadados, fragmentos). O comando <code>OpenVI.exe --harvest-all</code> lê tudo e guarda os nomes que correspondem a recursos.</li>
+    </ul>
+    <div class="src">Fonte: comparação dos hashes dos nomes de ficheiro com nomes encontrados em <code>common.rpf</code> (XML de veículos, peds e armas) e dentro de recursos do <code>levels.rpf</code>/<code>packs.rpf</code>.</div>
+  </section>
+
+  <section id="recursos">
+    <h2>Recursos (RSC9)</h2>
+    <p>Cada recurso tem memória de sistema e de gráficos; os ponteiros são <code>0x5…</code> (sistema) e <code>0x6…</code> (gráficos). Tipos reconhecidos pelo OpenVI:</p>
+    <table>
+      <tr><th>Tipo</th><th>Como se reconhece</th></tr>
+      <tr><td>Modelo (.ydr)</td><td>ponteiros em +0x08/+0x10/+0x50 para shaders e lista de modelos</td></tr>
+      <tr><td>Dicionário de modelos (.ydd)</td><td>lista de hashes + drawables (peds, cabeças, roupas)</td></tr>
+      <tr><td>Fragmento (.yft)</td><td>drawable em +0x18 (veículos e props com física)</td></tr>
+      <tr><td>Colisão do mapa</td><td>u32 <code>0x106</code> em +0x10; caixa em +0x20/+0x30, centro em +0x40</td></tr>
+      <tr><td>Dicionário genérico</td><td><code>0DRP</code> em +0x10, número de entradas em +0x20 (animações, arquétipos…)</td></tr>
+      <tr><td>Ray tracing</td><td>estrutura BVH do hardware do Xbox</td></tr>
+    </table>
+  </section>
+
+  <section id="modelos">
+    <h2>Modelos 3D</h2>
+    <p>Vértices com posição quantizada em 8 bytes (24/24/16 bits) a partir de <code>vdata+0x70</code>, com origem e escala em <code>vdata+0x50</code> / <code>+0x60</code>. Mudar esses 6 floats escala uma peça sem perder precisão — é assim que o editor de mods do OpenVI aumenta/diminui peças. Esconder uma peça = pôr todos os vértices no mesmo ponto.</p>
+    <ul>
+      <li>Veículos: <code>&lt;nome&gt;_batchlod</code> (LOD visível) e <code>&lt;nome&gt;</code>/<code>&lt;nome&gt;_hi</code> (ray tracing).</li>
+      <li>Peds: cabeças, olhos, cabelo e roupa em .ydd separados, com nomes como <code>cs_karim_head_mr1_lat_000_y_full</code>, <code>…_hairmullet_mr1_…_full</code>.</li>
+    </ul>
+  </section>
+
+  <section id="colisoes">
+    <h2>Colisões do mapa (usadas no Meu CodeWalkerVI)</h2>
+    <p>Os ~92 000 "objetos do mapa" do <code>levels.rpf</code> são colisões (phBound do RAGE) já em coordenadas do mundo:</p>
+    <pre>+0x10 tipo (6 = composto, 5 = geometria)    +0x70 filhos   +0x78 matrizes 4x4   +0x98 u16 nº de filhos
+Geometria: +0x88 polígonos (16 B)  +0x90 quantum (3 floats)  +0xA0 centro  +0xB0 vértices (3 × int16)
+           +0xD0 nº de vértices    +0xD4 nº de polígonos
+Polígono:  byte 3 = tipo   0 → triângulo (3 índices u16 em +4)   3 → caixa (4 cantos opostos em +4)</pre>
+    <div class="src">Fonte: comparação com o formato de colisões do GTA V tal como o <a href="https://github.com/dexyfex/CodeWalker">CodeWalker</a> (código aberto) o lê (<code>BoundComposite</code>/<code>BoundGeometry</code>); os campos foram confirmados nos ficheiros do GTA VI (caixas ortogonais, terreno contínuo).</div>
+  </section>
+
+  <section id="mapa">
+    <h2>Colocação de objetos (mapa, interiores)</h2>
+    <p>O jogo carrega o mapa por "content change sets" em XML no <code>common.rpf</code> (<code>CDataFileMgr__ContentChangeSetDef</code>) que listam .rpf como <code>levels/americas/map/terrain/…/…_metadata.rpf</code>, <code>…_instance_placement.rpf</code> e ficheiros <code>.ityp</code> (arquétipos). Um mod de mapa terá de acrescentar um conjunto destes.</p>
+    <h3>Registo de entidade (0x90 bytes) — encontrado em interiores</h3>
+    <pre>+0x08 GUID (u64)            +0x10 rotação (quaternião x,y,z,w)
++0x20 arquétipo (MurmurHash 64 do nome do modelo)
++0x38 posição (x, y, z)     +0x48 flags
++0x54 escala XY  +0x58 escala Z  +0x5C pai (-1)  +0x60 distância LOD (-1 = por defeito)</pre>
+    <div class="src">Fonte: o OpenVI procurou em todo o <code>levels.rpf</code> os hashes dos nomes de props conhecidos (<code>--find-hash</code>) e encontrou-os em listas com passo de 0x90 bytes; o padrão (quaternião unitário, escala 1/1, pai -1, LOD -1) corresponde ao <code>CEntityDef</code> do GTA V descrito no CodeWalker. A procura das listas do mundo exterior (<code>--entities</code>) está a decorrer.</div>
+  </section>
+
+  <section id="audio">
+    <h2>Áudio e rádio</h2>
+    <p>Áudio em <code>.awc</code> (<code>ADAT</code>) dentro do <code>audio.rpf</code>. O pacote <code>audio.rpf/row_00088</code> tem ~700 faixas grandes (14 GB): a música das rádios. Os nomes das faixas estão em hash; nomes de estações encontrados em texto: <code>RADIO_03_BLONDED</code>, <code>radio_worldwide_fm</code>.</p>
+    <div class="src">Fonte: estatística de tamanhos dos .awc no índice do OpenVI e procura de texto (<code>--scan-text radio,…</code>) em todos os ficheiros.</div>
+  </section>
+
+  <section id="mods">
+    <h2>Mods com o OpenVI</h2>
+    <ol>
+      <li>Abre um modelo no visualizador 3D → <b>Editar (mod)</b> → esconde/escala peças → <b>Guardar mod…</b> (vai para <code>Documentos\OpenVI mods</code>, nunca altera o jogo original).</li>
+      <li>No <b>Meu CodeWalkerVI</b> → <b>Voar em 3D</b> → coloca modelos do jogo, primitivas (paredes, chão, telhados) ou modelos .obj importados; guarda o projeto, exporta .obj ou um recurso FiveM (<code>fxmanifest.lua</code> + <code>client.lua</code> com as coordenadas).</li>
+      <li>Por confirmar: se o jogo aceita .rpf modificados (os campos 0x10/0x14/0x28 do cabeçalho parecem hashes de verificação).</li>
+    </ol>
+  </section>
+
+  <section id="fontes">
+    <h2>Fontes e ferramentas</h2>
+    <ul>
+      <li>Ficheiros do próprio jogo (Xbox 1.0.2.1) — toda a informação foi tirada daí, sem distribuir conteúdo do jogo.</li>
+      <li><a href="https://github.com/dexyfex/CodeWalker">CodeWalker</a> (GTA V, código aberto) — referência para formatos RAGE (colisões, entidades, arquétipos).</li>
+      <li>rea (engenharia inversa) sobre <code>game_scarlett_master.exe</code> — leitura do índice RPF9 e chaves.</li>
+      <li>Ferramentas de linha de comandos do OpenVI: <code>--scan-text</code>, <code>--harvest-all</code>, <code>--find-hash</code>, <code>--find-cars</code>, <code>--dump-res</code>, <code>--selftest</code>.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
