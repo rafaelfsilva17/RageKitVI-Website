@@ -49,7 +49,8 @@
       <tr><td>Colocação das entidades no mundo exterior</td><td class="ok">leitura feita (5.3)</td><td>CodeWalkerVI 3D (cubos laranja, clique = info)</td></tr>
       <tr><td>Recursos de dados "0DRP" (entidades, arquétipos, animações, dados de jogo)</td><td class="ok">leitura genérica pelo esquema (5.7)</td><td>Abrir um .rsc 0DRP mostra XML; <code>--drp-xml</code>, <code>--drp-survey</code></td></tr>
       <tr><td>Entidades novas para FiveM (ficheiro no formato do jogo)</td><td class="ok">feito (5.5)</td><td>Meu CodeWalkerVI › Exportar recurso de mapa</td></tr>
-      <tr><td>Animações (clips)</td><td class="wip">estrutura lida como XML (5.7); curvas por descodificar</td><td>XML</td></tr>
+      <tr><td>Dicionários de animações (anim.rpf)</td><td class="ok">nomes do dicionário e dos clips (5.9); curvas por descodificar</td><td>Visualizador; <code>--anim-names</code></td></tr>
+      <tr><td>Efeitos de partículas (.ypt)</td><td class="ok">nomes da biblioteca, efeitos e emissores (5.10)</td><td>Visualizador</td></tr>
       <tr><td>Ray tracing (BVH do Xbox)</td><td class="wip">só caixas</td><td>Visualizador</td></tr>
     </table>
   </section>
@@ -137,6 +138,22 @@ Lista (16 B): [nº do bloco (1..n) u32][offset no bloco u32][nº itens u16][capa
 Bloco de tipo 7: referências de 8 B = bloco (24 bits) | (offset/16) &lt;&lt; 24</pre>
     <p>Exemplo: num ficheiro de entidades do exterior, o tipo raiz tem uma lista <code>Entities</code> e cada item tem <code>Rotation</code> (+0x10), <code>Extensions</code> (+0x28), <code>POSITION</code> (+0x38) e <code>Flags</code> (+0x48), exatamente os offsets descobertos antes à mão.</p>
     <div class="src">Fonte: comparação dos ficheiros de entidades (registo de 0x90 bytes já conhecido) com a tabela em +0x28; os hashes dos campos foram resolvidos com joaat sobre os identificadores do código do CodeWalker (MIT). O OpenVI mede a cobertura com <code>--drp-survey</code> e lista os campos ainda sem nome.</div>
+  </section>
+
+  <section id="anim">
+    <h2>Animações e efeitos</h2>
+    <h3>Dicionário de animações (anim.rpf, equivalente ao .ycd)</h3>
+    <pre>sys+0x38 nome do dicionário: ponteiro + comprimento u16 + capacidade u16
+         (ou texto curto dentro da estrutura: 15 bytes + último byte = 0x80 | comprimento)
+sys+0x48 mapa de clips (baldes) · +0x50 nº de baldes · +0x58 nº de clips
+sys+0x68 joaat(nome do dicionário) · +0x70 lista de clips · +0xA0 bloco das animações
+clip: +0x28 joaat(nome curto) · +0x2C joaat(dicionário) · +0x30 nome "pack:/nome.motion"</pre>
+    <p>O nome do ficheiro no .rpf é o hash (ResHash) do nome do dicionário, por isso cada dicionário lido dá também o nome real do ficheiro (ex.: <code>gameplay@sports@flyingdisc</code>).</p>
+    <h3>Efeitos de partículas (.ypt, data.rpf)</h3>
+    <pre>sys+0x10 nome (ex. ent_kit_river) · +0x20 recursos (texturas/modelos)
++0x28 regras de efeitos · +0x30 emissores · +0x38 partículas
+dicionário: +0x20 hashes joaat (ponteiro, nº) · +0x30 objetos (ponteiro, nº); objeto +0x20 → nome</pre>
+    <div class="src">Fonte: ficheiros desconhecidos apontados pelo <code>--coverage</code> do OpenVI. Os nomes foram confirmados ao calcular o joaat/ResHash e comparar com os hashes guardados (dicionário, clips, efeitos e nome do ficheiro). A disposição é parecida com a do GTA V no CodeWalker (ClipDictionary, ParticleFxList).</div>
   </section>
 
   <section id="audio">
