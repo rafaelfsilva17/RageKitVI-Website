@@ -47,8 +47,9 @@
       <tr><td>Colisões do mapa (terreno, estradas, edifícios)</td><td class="ok">feito (5.1)</td><td>Meu CodeWalkerVI 3D</td></tr>
       <tr><td>Arquétipos (ITYP) e entidades de interiores</td><td class="wip">descodificado em parte (5.2)</td><td>em curso</td></tr>
       <tr><td>Colocação das entidades no mundo exterior</td><td class="ok">leitura feita (5.3)</td><td>CodeWalkerVI 3D (cubos laranja, clique = info)</td></tr>
-      <tr><td>Gravar entidades novas no mapa do jogo</td><td class="wip">próximo passo</td><td>—</td></tr>
-      <tr><td>Animações (clips)</td><td class="wip">os ficheiros abrem; formato por descodificar</td><td>—</td></tr>
+      <tr><td>Recursos de dados "0DRP" (entidades, arquétipos, animações, dados de jogo)</td><td class="ok">leitura genérica pelo esquema (5.7)</td><td>Abrir um .rsc 0DRP mostra XML; <code>--drp-xml</code>, <code>--drp-survey</code></td></tr>
+      <tr><td>Entidades novas para FiveM (ficheiro no formato do jogo)</td><td class="ok">feito (5.5)</td><td>Meu CodeWalkerVI › Exportar recurso de mapa</td></tr>
+      <tr><td>Animações (clips)</td><td class="wip">estrutura lida como XML (5.7); curvas por descodificar</td><td>XML</td></tr>
       <tr><td>Ray tracing (BVH do Xbox)</td><td class="wip">só caixas</td><td>Visualizador</td></tr>
     </table>
   </section>
@@ -118,6 +119,24 @@ Polígono:  byte 3 = tipo   0 → triângulo (3 índices u16 em +4)   3 → caix
     <h3>Mundo exterior (equivalente às .ymap)</h3>
     <p>Recursos <code>.rsc</code> pequenos (50–130 KB, sem memória gráfica) dentro dos .rpf interiores do <code>levels.rpf</code> (ex.: <code>levels.rpf/row_00250/…</code>, <code>row_00580/…</code>). Na memória de sistema: dicionário <code>0DRP</code> em +0x10, ponteiros em +0x28…+0x50 e a <b>lista de entidades começa em +0x60</b>, com o mesmo registo de 0x90 bytes, agora com posições do mundo (ex.: 532 entidades num quadrado de 512 m). O arquétipo de cada entidade é o hash do recurso com o mesmo nome (encontrado, por ex., em <code>core_bvh4.rpf</code>).</p>
     <div class="src">Fonte: <code>OpenVI.exe --find-hash … --entities</code> sobre o <code>levels.rpf</code> inteiro (50 000 ficheiros com registos; os que têm coordenadas do mundo começam todos em +0x60), confirmado ao abrir três ficheiros e ao ligar os hashes ao índice de recursos.</div>
+  </section>
+
+  <section id="drp">
+    <h2>Recursos de dados "0DRP" (o formato mais comum)</h2>
+    <p>Entidades do mapa, arquétipos, animações e muitos dados de jogo são estruturas serializadas que <b>trazem o próprio esquema</b>. Isto permite lê-los todos com o mesmo código, sem conhecer cada formato à partida.</p>
+    <pre>Memória de sistema do .rsc:
++0x08 ponteiro p/ objeto raiz     +0x10 "0DRP"     +0x20 nº de blocos
++0x28 tabela de estruturas, 0x20 cada:
+      [hash64 do tipo][flags u32][u32][ponteiro p/ campos][tamanho u32][u16][nº campos u16]
++0x38 tabela de blocos, 0x10 cada: [hash32 do tipo][tamanho u32][ponteiro]
+Campo (16 B): [joaat do nome][offset u32][tipo u32][u32]
+  tipos vistos: 0x11 u8 · 0x13 u16 · 0x15 u32 · 0x21 float · 0x32 vec3 · 0x34 vec4/quaternião
+                0x08 u64 · 0x4A hash32 · 0x4F hash/enum · 0x44 texto · 0x52 lista · 0x5C lista de ponteiros
+  entradas com nome 0x100 descrevem o elemento de uma lista; o tipo 0xN0052 aponta para a entrada N
+Lista (16 B): [nº do bloco (1..n) u32][offset no bloco u32][nº itens u16][capacidade u16]
+Bloco de tipo 7: referências de 8 B = bloco (24 bits) | (offset/16) &lt;&lt; 24</pre>
+    <p>Exemplo: num ficheiro de entidades do exterior, o tipo raiz tem uma lista <code>Entities</code> e cada item tem <code>Rotation</code> (+0x10), <code>Extensions</code> (+0x28), <code>POSITION</code> (+0x38) e <code>Flags</code> (+0x48), exatamente os offsets descobertos antes à mão.</p>
+    <div class="src">Fonte: comparação dos ficheiros de entidades (registo de 0x90 bytes já conhecido) com a tabela em +0x28; os hashes dos campos foram resolvidos com joaat sobre os identificadores do código do CodeWalker (MIT). O OpenVI mede a cobertura com <code>--drp-survey</code> e lista os campos ainda sem nome.</div>
   </section>
 
   <section id="audio">
