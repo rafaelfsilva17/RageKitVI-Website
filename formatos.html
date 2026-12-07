@@ -29,7 +29,7 @@ const G = [["arquivos",["Arquivos e dados","Archives and data","Archivos y datos
 function draw(){
   siteHeader("formats", draw); siteFooter(); applyI18n();
   const L = openviLang(), F = window.OPENVI_FORMATS || [];
-  const docsLinks = [["vehicles"],["presets"],["weapons"],["peds"],["anims"],["objects"],["where"]].map(v => `<a href="docs.html#${v[0]}"><span>${T("cat_" + v[0])}</span><b>↗</b></a>`).join("");
+  const docsLinks = [["vehicles"],["presets"],["weapons"],["peds"],["anims"],["objects"],["where"]].map(v => `<a href="docs.html#${v[0]}"><span>${T("cat_" + v[0])}</span><b>${icon("ext")}</b></a>`).join("");
   $("side").innerHTML = G.filter(g => F.some(f => f.group === g[0])).map(g => `<a href="#g_${g[0]}"><span>${g[1][L]}</span><b>${F.filter(f => f.group === g[0]).length}</b></a>`).join("") + `<div class="sep"></div><div style="padding:4px 12px;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em">${T("nav_docs")}</div>` + docsLinks;
   const badge = s => s === "v" ? `<span class="badge v">${T("fm_v")}</span>` : s === "i" ? `<span class="badge i">${T("fm_i")}</span>` : `<span class="badge v">${T("fm_v")}</span> <span class="badge i">${T("fm_i")}</span>`;
   $("list").innerHTML = G.map(g => {

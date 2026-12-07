@@ -44,8 +44,15 @@ const ICON = {
   objects:'<svg viewBox="0 0 64 64" fill="none" stroke="#c9c0b4" stroke-width="2.4" stroke-linejoin="round"><path d="M32 8l20 11v24L32 54 12 43V19z"/><path d="M12 19l20 11 20-11M32 30v24"/></svg>'
 };
 ICON.presets = ICON.vehicles;
-// imagens: "veh/banshee.jpg" → IMG.veh.get("banshee")
-const IMG = {}; (D.images || []).forEach(p => { const i = p.indexOf("/"); if (i < 0) return; const dir = p.slice(0, i), f = p.slice(i + 1), b = f.replace(/\.[^.]+$/, ""); (IMG[dir] = IMG[dir] || new Map()).set(b, "img/" + p); });
+// imagens: "veh/banshee.webp" (a rodar 360°) e "veh/banshee.jpg" (fixa, reserva) → IMG.veh.get("banshee") = {w, j}
+const IMG = {}; (D.images || []).forEach(p => { const i = p.indexOf("/"); if (i < 0) return; const dir = p.slice(0, i), f = p.slice(i + 1), b = f.replace(/\.[^.]+$/, ""), m = IMG[dir] = IMG[dir] || new Map(), e = m.get(b) || {}; e[/\.webp$/i.test(f) ? "w" : "j"] = "img/" + p; m.set(b, e); });
+// imagem preguiçosa: animação de carregamento até chegar, transição suave; se falhar, a imagem fixa e depois o ícone
+function pic(im, icon, sq){
+  if (!im) return icon;
+  const src = im.w || im.j, fb = im.w && im.j ? ` data-fb="${im.j}"` : "";
+  return `<span class="ph">${icon}</span><img class="ld${sq ? " sq" : ""}" loading="lazy" decoding="async" src="${src}"${fb} alt="" onload="this.classList.add('ok')" onerror="picFail(this)">`;
+}
+function picFail(i){ if (i.dataset.fb) { const f = i.dataset.fb; i.removeAttribute("data-fb"); i.src = f; } else i.remove(); }
 const img = (dir, name) => IMG[dir] && IMG[dir].get(String(name).toLowerCase());
 const byCat = {}; D.names.forEach(n => (byCat[n.Category] = byCat[n.Category] || []).push(n));
 const PEDS = (D.peds || []).map(p => ({hex:p[0], name:p[1], type:p[2], species:p[3], outfits:p[4]}));
@@ -62,7 +69,7 @@ let view = "vehicles", page = 1, chip = "", query = "", animMode = "prev";
 function side(){
   const fmt = n => n ? n.toLocaleString() : "";
   $("side").innerHTML = VIEWS.map(v => `<a href="#${v}" class="${v === view ? "on" : ""}"><span>${T("cat_" + v)}</span><b>${fmt(count(v))}</b></a>`).join("") +
-    `<div class="sep"></div><a href="formatos.html"><span>${T("cat_formats")}</span><b>↗</b></a>`;
+    `<div class="sep"></div><a href="formatos.html"><span>${T("cat_formats")}</span><b>${icon("ext")}</b></a>`;
 }
 function go(h){
   h = decodeURIComponent(h || "");
@@ -91,14 +98,14 @@ function match(text, q){ if (!q) return true; const s = q.toLowerCase(); if (Str
 // ---------- cartões ----------
 function nameCard(n, v){
   const dir = v === "objects" ? "obj" : "veh", base = v === "presets" ? n.Class : n.Text, im = v === "weapons" ? null : img(dir, base);
-  return `<div class="card"><div class="thumb">${im ? `<img loading="lazy" src="${im}" alt="">` : ICON[v]}${n.Class && v !== "presets" ? `<span class="tag r">${esc(n.Class)}</span>` : ""}${v === "presets" && n.Class ? `<span class="tag">${T("base_model")}: ${esc(n.Class)}</span>` : ""}</div>
+  return `<div class="card"><div class="thumb">${pic(im, ICON[v])}${n.Class && v !== "presets" ? `<span class="tag r">${esc(n.Class)}</span>` : ""}${v === "presets" && n.Class ? `<span class="tag">${T("base_model")}: ${esc(n.Class)}</span>` : ""}</div>
     <div class="cbody"><h3>${esc(n.Text)}</h3><div class="meta"><span>${n.Signed}</span> · ${n.Hex}</div>
     <div class="src" title="${esc((n.Sources || []).join("\n"))}">${esc((n.Sources || [])[0] || "")}</div>
     <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
 }
 function pedCard(p){
   const im = img("ped", p.hex.toLowerCase()), title = p.name || "0x" + p.hex, ty = p.type === "gen_male" || p.type === "gen_female" ? T(p.type) : p.type;
-  return `<div class="card"><div class="thumb">${im ? `<img loading="lazy" src="${im}" alt="">` : ICON.peds}<span class="tag">${esc(ty || "")}</span><span class="tag r">${esc(p.species || "")}</span></div>
+  return `<div class="card"><div class="thumb">${pic(im, ICON.peds)}<span class="tag">${esc(ty || "")}</span><span class="tag r">${esc(p.species || "")}</span></div>
     <div class="cbody"><h3>${esc(title)}</h3><div class="meta"><span>${parseInt(p.hex, 16) | 0}</span> · 0x${p.hex} · ${p.outfits} ${T("outfits")}</div>
     <div class="cbtns"><button data-copy="0x${p.hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("hash", "0x" + p.hex))}">${T("open_short")}</a></div></div></div>`;
 }
@@ -107,7 +114,7 @@ function pedNameCard(n){
     <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
 }
 function animCard(a){
-  return `<div class="card"><div class="thumb"><img class="sq" loading="lazy" src="img/anim/${a.id}.webp" alt=""></div>
+  return `<div class="card"><div class="thumb">${pic({w:"img/anim/" + a.id + ".webp"}, ICON.anims, true)}</div>
     <div class="cbody"><h3>${esc(a.clip)}</h3><div class="meta">${esc(a.dict)}</div><div class="meta"><span>${a.frames}</span> ${T("frames")} · ${a.dur.toFixed(2)} s</div>
     <div class="cbtns"><button data-copy="${esc(a.clip)}">${T("copyclip")}</button><button data-copy="${esc(a.dict)}">${T("copydict")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", a.clip))}">${T("open_short")}</a></div></div></div>`;
 }
@@ -220,9 +227,9 @@ function where(){
   const L = D.catalog.filter(e => (!chip || e.Category === chip) && (!query || match(e.Path, query) || match(e.Kind || "", query)));
   const P = 150, pages = Math.max(1, Math.ceil(L.length / P)); if (page > pages) page = pages; const from = (page - 1) * P;
   $("grid").className = "";
-  $("range").innerHTML = `<span>${L.length.toLocaleString()}</span><span><span class="ok">✓</span> ${T("exact")}</span>`;
+  $("range").innerHTML = `<span>${L.length.toLocaleString()}</span><span><span class="ok">${icon("check")}</span> ${T("exact")}</span>`;
   $("grid").innerHTML = `<div style="overflow-x:auto"><table class="t"><thead><tr><th>${T("col_path")}</th><th>${T("col_cat")}</th><th>${T("col_arc")}</th><th>${T("col_kind")}</th><th></th></tr></thead><tbody>` +
-    L.slice(from, from + P).map(e => `<tr><td class="m">${esc(e.Path)}</td><td>${esc(T("cat_" + e.Category))}</td><td class="m">${e.Exact ? '<span class="ok">✓ ' + esc(e.Exact) + "</span>" : esc(e.Archive)}</td><td class="m" style="color:var(--muted)">${esc(e.Kind || "")}</td>
+    L.slice(from, from + P).map(e => `<tr><td class="m">${esc(e.Path)}</td><td>${esc(T("cat_" + e.Category))}</td><td class="m">${e.Exact ? '<span class="ok">' + icon("check") + ' ' + esc(e.Exact) + "</span>" : esc(e.Archive)}</td><td class="m" style="color:var(--muted)">${esc(e.Kind || "")}</td>
       <td class="act"><span class="cbtns" style="padding:0"><a class="open" href="#" data-open="${esc(e.Exact ? openviUrl("path", e.Exact) : openviUrl("q", e.Path.split("/").pop()))}">${T("open_short")}</a></span></td></tr>`).join("") + "</tbody></table></div>";
   pager($("pager"), pages, page, p => { page = p; where(); });
 }
