@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0b0f">
+<title>Documentação — veículos, peds, animações e objetos do GTA VI — OpenVI</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"></header>
+<div class="wrap">
+  <div style="padding-top:22px">
+    <form class="gsearch" id="gs" autocomplete="off" style="max-width:none">
+      <input id="gq" type="search" data-i18n-ph="gs_ph">
+      <button class="btn ghost" type="submit" data-i18n="gs_docs"></button>
+      <button class="btn primary" type="button" id="gopen" data-i18n="open_app"></button>
+    </form>
+  </div>
+  <div class="docs">
+    <nav class="side" id="side"></nav>
+    <main>
+      <div class="dochead"><h1 id="title"></h1><p id="lead"></p></div>
+      <div id="view"></div>
+    </main>
+  </div>
+</div>
+<footer class="foot"></footer>
+
+<script src="i18n.js"></script>
+<script src="site.js"></script>
+<script src="data.js"></script>
+<script>
+const D = window.OPENVI_DATA || {names:[], catalog:[], images:[], peds:[], animPreviews:[]};
+const PAGE = 120;
+const VIEWS = ["vehicles","presets","weapons","peds","anims","objects","where"];
+const CAT = {vehicles:"Veículos", presets:"Presets", weapons:"Armas", objects:"Objetos"};
+const ICON = {
+  vehicles:'<svg viewBox="0 0 64 64" fill="none" stroke="#f08ab5" stroke-width="2.4" stroke-linejoin="round"><path d="M8 38l5-11c1.5-3 3.5-4 7-4h22c3 0 5 1 7 4l7 11v8H8z"/><path d="M17 27l3-6h22l4 6"/><circle cx="19" cy="46" r="5" fill="#151311"/><circle cx="45" cy="46" r="5" fill="#151311"/></svg>',
+  peds:'<svg viewBox="0 0 64 64" fill="none" stroke="#7fe0aa" stroke-width="2.4"><circle cx="32" cy="17" r="8"/><path d="M18 56V40c0-8 6-13 14-13s14 5 14 13v16"/></svg>',
+  weapons:'<svg viewBox="0 0 64 64" fill="none" stroke="#f5b84f" stroke-width="2.4" stroke-linejoin="round"><path d="M8 26h40l6-4v10H38l-4 4h-6l-2 12h-9l3-12-12-2z"/></svg>',
+  anims:'<svg viewBox="0 0 64 64" fill="none" stroke="#8cc9ff" stroke-width="2.4" stroke-linecap="round"><circle cx="36" cy="12" r="5"/><path d="M34 19l-6 14 8 6 2 15M28 33l-10 4M34 22l12 6M36 39l-12 15"/></svg>',
+  objects:'<svg viewBox="0 0 64 64" fill="none" stroke="#c9c0b4" stroke-width="2.4" stroke-linejoin="round"><path d="M32 8l20 11v24L32 54 12 43V19z"/><path d="M12 19l20 11 20-11M32 30v24"/></svg>'
+};
+ICON.presets = ICON.vehicles;
+// imagens: "veh/banshee.jpg" → IMG.veh.get("banshee")
+const IMG = {}; (D.images || []).forEach(p => { const i = p.indexOf("/"); if (i < 0) return; const dir = p.slice(0, i), f = p.slice(i + 1), b = f.replace(/\.[^.]+$/, ""); (IMG[dir] = IMG[dir] || new Map()).set(b, "img/" + p); });
+const img = (dir, name) => IMG[dir] && IMG[dir].get(String(name).toLowerCase());
+const byCat = {}; D.names.forEach(n => (byCat[n.Category] = byCat[n.Category] || []).push(n));
+const PEDS = (D.peds || []).map(p => ({hex:p[0], name:p[1], type:p[2], species:p[3], outfits:p[4]}));
+const PREV = (D.animPreviews || []).map(p => ({id:p[0], dict:p[1], clip:p[2], frames:+p[3], dur:+p[4]}));
+function count(v){
+  if (CAT[v]) return (byCat[CAT[v]] || []).length;
+  if (v === "peds") return PEDS.length + (byCat["Peds"] || []).length;
+  if (v === "anims") return D.anims ? parseInt(String(D.anims).replace(/\D.*$/, "")) || 0 : 0;
+  if (v === "where") return D.catalog.length;
+  return 0;
+}
+let view = "vehicles", page = 1, chip = "", query = "", animMode = "prev";
+
+function side(){
+  const fmt = n => n ? n.toLocaleString() : "";
+  $("side").innerHTML = VIEWS.map(v => `<a href="#${v}" class="${v === view ? "on" : ""}"><span>${T("cat_" + v)}</span><b>${fmt(count(v))}</b></a>`).join("") +
+    `<div class="sep"></div><a href="formatos.html"><span>${T("cat_formats")}</span><b>↗</b></a>`;
+}
+function go(h){
+  h = decodeURIComponent(h || "");
+  if (h.startsWith("search=")) { view = "search"; query = h.slice(7); $("gq").value = query; }
+  else if (h === "anims-all") { view = "anims"; animMode = "all"; query = ""; }
+  else { view = VIEWS.includes(h) ? h : "vehicles"; query = ""; }
+  page = 1; chip = ""; render();
+}
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+$("gs").onsubmit = e => { e.preventDefault(); location.hash = "search=" + encodeURIComponent($("gq").value.trim()); };
+$("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(openviUrl("q", q)); else $("gq").focus(); };
+
+function render(){
+  siteHeader("docs", render); siteFooter(); applyI18n(); side();
+  $("title").textContent = T("cat_" + view) + (view !== "search" ? " — " + count(view).toLocaleString() : "");
+  $("lead").textContent = T("d_" + view);
+  if (view === "where") return where();
+  if (view === "anims") return anims();
+  if (view === "search") return search();
+  list();
+}
+function tools(ph){ return `<div class="tools"><input class="search" id="q" type="search" placeholder="${esc(T(ph || "search"))}" value="${esc(query)}"></div><div class="chips" id="chips"></div><div class="range" id="range"></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div>`; }
+function bindQ(fn){ const q = $("q"); let t; q.oninput = () => { clearTimeout(t); t = setTimeout(() => { query = q.value.trim(); page = 1; fn(); }, 180); }; }
+function match(text, q){ if (!q) return true; const s = q.toLowerCase(); if (String(text).toLowerCase().includes(s)) return true; return false; }
+
+// ---------- cartões ----------
+function nameCard(n, v){
+  const dir = v === "objects" ? "obj" : "veh", base = v === "presets" ? n.Class : n.Text, im = v === "weapons" ? null : img(dir, base);
+  return `<div class="card"><div class="thumb">${im ? `<img loading="lazy" src="${im}" alt="">` : ICON[v]}${n.Class && v !== "presets" ? `<span class="tag r">${esc(n.Class)}</span>` : ""}${v === "presets" && n.Class ? `<span class="tag">${T("base_model")}: ${esc(n.Class)}</span>` : ""}</div>
+    <div class="cbody"><h3>${esc(n.Text)}</h3><div class="meta"><span>${n.Signed}</span> · ${n.Hex}</div>
+    <div class="src" title="${esc((n.Sources || []).join("\n"))}">${esc((n.Sources || [])[0] || "")}</div>
+    <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
+}
+function pedCard(p){
+  const im = img("ped", p.hex.toLowerCase()), title = p.name || "0x" + p.hex, ty = p.type === "gen_male" || p.type === "gen_female" ? T(p.type) : p.type;
+  return `<div class="card"><div class="thumb">${im ? `<img loading="lazy" src="${im}" alt="">` : ICON.peds}<span class="tag">${esc(ty || "")}</span><span class="tag r">${esc(p.species || "")}</span></div>
+    <div class="cbody"><h3>${esc(title)}</h3><div class="meta"><span>${parseInt(p.hex, 16) | 0}</span> · 0x${p.hex} · ${p.outfits} ${T("outfits")}</div>
+    <div class="cbtns"><button data-copy="0x${p.hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("hash", "0x" + p.hex))}">${T("open_short")}</a></div></div></div>`;
+}
+function pedNameCard(n){
+  return `<div class="card"><div class="thumb">${ICON.peds}</div><div class="cbody"><h3>${esc(n.Text)}</h3><div class="meta"><span>${n.Signed}</span> · ${n.Hex}</div><div class="src">${esc((n.Sources || [])[0] || "")}</div>
+    <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
+}
+function animCard(a){
+  return `<div class="card"><div class="thumb"><img class="sq" loading="lazy" src="img/anim/${a.id}.webp" alt=""></div>
+    <div class="cbody"><h3>${esc(a.clip)}</h3><div class="meta">${esc(a.dict)}</div><div class="meta"><span>${a.frames}</span> ${T("frames")} · ${a.dur.toFixed(2)} s</div>
+    <div class="cbtns"><button data-copy="${esc(a.clip)}">${T("copyclip")}</button><button data-copy="${esc(a.dict)}">${T("copydict")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", a.clip))}">${T("open_short")}</a></div></div></div>`;
+}
+function pager(el, pages, cur, set){
+  if (pages <= 1) { el.innerHTML = ""; return; }
+  const ps = []; for (let p = 1; p <= pages; p++) if (p === 1 || p === pages || Math.abs(p - cur) <= 2) ps.push(p); else if (ps[ps.length - 1] !== "…") ps.push("…");
+  el.innerHTML = (cur > 1 ? `<a data-p="${cur - 1}">${T("prev")}</a>` : "") + ps.map(p => p === "…" ? "<span>…</span>" : `<a data-p="${p}" class="${p === cur ? "on" : ""}">${p}</a>`).join("") + (cur < pages ? `<a data-p="${cur + 1}">${T("next")}</a>` : "");
+  el.querySelectorAll("a").forEach(a => a.onclick = () => { set(+a.dataset.p); scrollTo(0, 0); });
+}
+function chips(items, fn){
+  $("chips").innerHTML = items.map(c => `<a class="${c[0] === chip ? "on" : ""}" data-c="${esc(c[0])}">${esc(c[1])}<b>${c[2].toLocaleString()}</b></a>`).join("");
+  $("chips").querySelectorAll("a").forEach(a => a.onclick = () => { chip = a.dataset.c; page = 1; fn(); });
+}
+function paged(L, card, fn){
+  const pages = Math.max(1, Math.ceil(L.length / PAGE)); if (page > pages) page = pages; const from = (page - 1) * PAGE;
+  $("range").innerHTML = L.length ? `<span>${from + 1}–${Math.min(from + PAGE, L.length)} ${T("of")} ${L.length.toLocaleString()}</span>` : "";
+  $("grid").innerHTML = L.length ? L.slice(from, from + PAGE).map(card).join("") : `<div class="empty">${T("nothing")}${query ? ": “" + esc(query) + "”" : ""}</div>`;
+  pager($("pager"), pages, page, p => { page = p; fn(); });
+}
+
+// ---------- listas de nomes (veículos, presets, armas, objetos, peds) ----------
+function list(){
+  if (!$("grid") || $("view").dataset.v !== view) { $("view").innerHTML = tools(); $("view").dataset.v = view; bindQ(list); }
+  if (view === "peds") return peds();
+  const all = byCat[CAT[view]] || [], dir = view === "objects" ? "obj" : "veh";
+  const hasImg = n => view !== "weapons" && !!img(dir, view === "presets" ? n.Class : n.Text);
+  const cc = {}; let ni = 0; all.forEach(n => { if (n.Class && view !== "presets") cc[n.Class] = (cc[n.Class] || 0) + 1; if (hasImg(n)) ni++; });
+  const items = [["", T("all"), all.length]]; if (ni && ni < all.length) items.push(["\u0001img", T("with_img"), ni]);
+  Object.keys(cc).sort().forEach(c => items.push([c, c, cc[c]]));
+  chips(items, list);
+  let L = all.filter(n => (!chip || (chip === "\u0001img" ? hasImg(n) : n.Class === chip)) && (match(n.Text, query) || match(n.Hex, query) || (/^-?\d{4,}$/.test(query) && (n.Hash >>> 0) === (parseInt(query) >>> 0))));
+  if (view === "vehicles" || view === "objects") L = L.slice().sort((a, b) => hasImg(b) - hasImg(a));
+  paged(L, n => nameCard(n, view), list);
+}
+function peds(){
+  const names = byCat["Peds"] || [];
+  const ty = {}; PEDS.forEach(p => { const k = p.species || p.type || "?"; ty[k] = (ty[k] || 0) + 1; });
+  const items = [["", T("all"), PEDS.length + names.length]]; Object.keys(ty).sort((a, b) => ty[b] - ty[a]).forEach(k => items.push([k, k, ty[k]]));
+  chips(items, list);
+  const L = PEDS.filter(p => (!chip || (p.species || p.type || "?") === chip) && (match(p.hex, query.replace(/^0x/i, "")) || match(p.name, query) || match(p.type, query)))
+    .sort((a, b) => !!img("ped", b.hex.toLowerCase()) - !!img("ped", a.hex.toLowerCase()));
+  const L2 = chip ? [] : names.filter(n => match(n.Text, query) || match(n.Hex, query));
+  paged(L.map(p => ({p})).concat(L2.map(n => ({n}))), x => x.p ? pedCard(x.p) : pedNameCard(x.n), list);
+}
+
+// ---------- animações ----------
+let AX = null, AXchunks = {}, AXloading = null;
+async function animIndex(){
+  if (AX) return AX;
+  if (!AXloading) AXloading = fetchGz("anims/index.json.gz").then(t => { AX = JSON.parse(t); let s = 0; AX.chunks.forEach(c => { c.start = s; s += c.n; }); return AX; });
+  return AXloading;
+}
+async function animChunk(i){
+  if (AXchunks[i]) return AXchunks[i];
+  const t = await fetchGz("anims/" + AX.chunks[i].f);
+  return AXchunks[i] = t.split("\n").map(l => { const p = l.split("\t"); return [p[0], +p[1], +p[2], +p[3], p[4]]; });
+}
+function animRow(r){
+  const dict = AX.dicts[r[1]] || "";
+  return `<tr><td class="m nm">${esc(r[0])}</td><td class="m" style="color:var(--muted)">${esc(dict)}</td><td>${r[2]}</td><td>${(r[3] / 100).toFixed(2)} s</td><td>${r[4] === "c" ? T("clip") : T("anim")}</td>
+    <td class="act"><span class="cbtns" style="padding:0"><button data-copy="${esc(r[0])}">${T("copyclip")}</button><button data-copy="${esc(dict)}">${T("copydict")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", r[0]))}">${T("open_short")}</a></span></td></tr>`;
+}
+let animTok = 0;
+async function anims(){
+  if ($("view").dataset.v !== "anims") { $("view").innerHTML = tools(); $("view").dataset.v = "anims"; bindQ(anims); }
+  $("chips").innerHTML = [["prev", T("with_anim"), PREV.length], ["all", T("all_anims"), count("anims")]].map(c => `<a class="${c[0] === animMode ? "on" : ""}" data-m="${c[0]}">${c[1]}<b>${c[2].toLocaleString()}</b></a>`).join("");
+  $("chips").querySelectorAll("a").forEach(a => a.onclick = () => { animMode = a.dataset.m; page = 1; anims(); });
+  if (animMode === "prev") {
+    $("grid").className = "grid";
+    const L = PREV.filter(a => match(a.clip, query) || match(a.dict, query));
+    return paged(L, animCard, anims);
+  }
+  const tok = ++animTok, P = 100;
+  $("grid").className = ""; $("pager").innerHTML = ""; $("range").innerHTML = "";
+  $("grid").innerHTML = `<div class="loading">${T("loading")}</div>`;
+  try { await animIndex(); } catch(e) { $("grid").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  if (tok !== animTok) return;
+  let rows, total;
+  if (!query) {
+    total = AX.count; const pages = Math.ceil(total / P); if (page > pages) page = pages;
+    const from = (page - 1) * P, to = Math.min(total, from + P); rows = [];
+    for (let i = 0; i < AX.chunks.length; i++) {
+      const c = AX.chunks[i]; if (c.start + c.n <= from || c.start >= to) continue;
+      const ch = await animChunk(i); if (tok !== animTok) return;
+      for (let k = Math.max(from, c.start); k < Math.min(to, c.start + c.n); k++) rows.push(ch[k - c.start]);
+    }
+  } else {
+    // procura: descarrega os blocos que faltam (com progresso) e filtra pelo nome do clip ou do dicionário
+    const q = query.toLowerCase(), dictHit = new Set(); AX.dicts.forEach((d, i) => { if (d.toLowerCase().includes(q)) dictHit.add(i); });
+    const all = [];
+    for (let i = 0; i < AX.chunks.length; i++) {
+      if (!AXchunks[i]) { $("range").innerHTML = `<span>${T("loading_n", {a:i + 1, b:AX.chunks.length})}</span>`; }
+      const ch = await animChunk(i); if (tok !== animTok) return;
+      for (const r of ch) if (dictHit.has(r[1]) || r[0].toLowerCase().includes(q)) all.push(r);
+    }
+    total = all.length; const pages = Math.max(1, Math.ceil(total / P)); if (page > pages) page = pages;
+    rows = all.slice((page - 1) * P, page * P);
+  }
+  const pages = Math.max(1, Math.ceil(total / P)), from = (page - 1) * P;
+  $("range").innerHTML = total ? `<span>${(from + 1).toLocaleString()}–${Math.min(from + P, total).toLocaleString()} ${T("of")} ${total.toLocaleString()}</span>` : "";
+  $("grid").innerHTML = rows.length ? `<div style="overflow-x:auto"><table class="t"><thead><tr><th>${T("col_name")}</th><th>${T("col_dict")}</th><th>${T("frames")}</th><th>${T("col_len")}</th><th>${T("col_kind")}</th><th></th></tr></thead><tbody>${rows.map(animRow).join("")}</tbody></table></div>` : `<div class="empty">${T("nothing")}</div>`;
+  pager($("pager"), pages, page, p => { page = p; anims(); });
+}
+
+// ---------- onde estão os dados ----------
+function where(){
+  if ($("view").dataset.v !== "where") { $("view").innerHTML = tools(); $("view").dataset.v = "where"; bindQ(where); }
+  const cc = {}; D.catalog.forEach(e => cc[e.Category] = (cc[e.Category] || 0) + 1);
+  chips([["", T("all"), D.catalog.length]].concat(Object.keys(cc).map(c => [c, T("cat_" + c), cc[c]])), where);
+  const L = D.catalog.filter(e => (!chip || e.Category === chip) && (!query || match(e.Path, query) || match(e.Kind || "", query)));
+  const P = 150, pages = Math.max(1, Math.ceil(L.length / P)); if (page > pages) page = pages; const from = (page - 1) * P;
+  $("grid").className = "";
+  $("range").innerHTML = `<span>${L.length.toLocaleString()}</span><span><span class="ok">✓</span> ${T("exact")}</span>`;
+  $("grid").innerHTML = `<div style="overflow-x:auto"><table class="t"><thead><tr><th>${T("col_path")}</th><th>${T("col_cat")}</th><th>${T("col_arc")}</th><th>${T("col_kind")}</th><th></th></tr></thead><tbody>` +
+    L.slice(from, from + P).map(e => `<tr><td class="m">${esc(e.Path)}</td><td>${esc(T("cat_" + e.Category))}</td><td class="m">${e.Exact ? '<span class="ok">✓ ' + esc(e.Exact) + "</span>" : esc(e.Archive)}</td><td class="m" style="color:var(--muted)">${esc(e.Kind || "")}</td>
+      <td class="act"><span class="cbtns" style="padding:0"><a class="open" href="#" data-open="${esc(e.Exact ? openviUrl("path", e.Exact) : openviUrl("q", e.Path.split("/").pop()))}">${T("open_short")}</a></span></td></tr>`).join("") + "</tbody></table></div>";
+  pager($("pager"), pages, page, p => { page = p; where(); });
+}
+
+// ---------- pesquisa em tudo ----------
+function search(){
+  $("view").innerHTML = `<div class="range" id="range"></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div><div id="more"></div>`; $("view").dataset.v = "search";
+  const q = query; if (!q) { $("grid").innerHTML = `<div class="empty">${T("search")}</div>`; return; }
+  const L = [];
+  ["Veículos","Presets","Armas","Objetos","Peds"].forEach(c => (byCat[c] || []).forEach(n => { if (match(n.Text, q) || match(n.Hex, q)) L.push({n, v: c === "Veículos" ? "vehicles" : c === "Presets" ? "presets" : c === "Armas" ? "weapons" : c === "Objetos" ? "objects" : "pedname"}); }));
+  PEDS.forEach(p => { if (match(p.hex, q.replace(/^0x/i, "")) || match(p.name, q)) L.push({p}); });
+  PREV.forEach(a => { if (match(a.clip, q) || match(a.dict, q)) L.push({a}); });
+  L.sort((x, y) => { const ix = (x.n && img("veh", x.n.Text)) || (x.p && img("ped", x.p.hex.toLowerCase())) || x.a ? 1 : 0, iy = (y.n && img("veh", y.n.Text)) || (y.p && img("ped", y.p.hex.toLowerCase())) || y.a ? 1 : 0; return iy - ix; });
+  paged(L, x => x.a ? animCard(x.a) : x.p ? pedCard(x.p) : x.v === "pedname" ? pedNameCard(x.n) : nameCard(x.n, x.v), search);
+  $("more").innerHTML = `<p style="color:var(--muted)"><a href="#anims" id="toanims">${T("cat_anims")}: ${T("all_anims")} (${count("anims").toLocaleString()}) →</a> · <a href="#" data-open="${esc(openviUrl("q", q))}">${T("open_app")}</a></p>`;
+  $("toanims").onclick = e => { e.preventDefault(); animMode = "all"; query = q; location.hash = "anims"; setTimeout(() => { query = q; const i = $("q"); if (i) { i.value = q; } anims(); }, 0); };
+}
+go(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -3,138 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenVI — explorador de ficheiros do GTA VI</title>
-<style>
-  :root{--bg:#1b1b1f;--page:#232329;--panel:#2b2b33;--line:#3a3a44;--fg:#e9e9ee;--muted:#a3a3b0;--accent:#e2458a;--accent2:#f59e42;--link:#7cc4ff}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg) radial-gradient(1200px 500px at 50% -150px,#3a2140 0,transparent 70%) no-repeat;color:var(--fg);font:15px/1.6 "Segoe UI",system-ui,sans-serif}
-  a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  .top{display:flex;align-items:center;gap:18px;padding:26px 0 18px}
-  .brand{display:flex;align-items:center;gap:14px;color:var(--fg)}
-  .brand img{width:64px;height:64px;filter:drop-shadow(0 4px 14px rgba(226,69,138,.35))}
-  .brand b{font-size:34px;letter-spacing:.5px;font-weight:800}
-  .brand small{display:block;color:var(--muted);font-size:13px;font-weight:400;letter-spacing:0;margin-top:-4px}
-  .actions{margin-left:auto;display:flex;gap:10px;align-items:center}
-  .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;font-weight:650;color:#fff;border:1px solid transparent}
-  .btn:hover{text-decoration:none;filter:brightness(1.08)}
-  .btn.dl{background:linear-gradient(180deg,#f0559a,#c8336f);box-shadow:0 6px 18px rgba(226,69,138,.35)}
-  .btn.dl span{display:block;font-size:12px;font-weight:400;opacity:.85;line-height:1.1}.btn.dl span.t{font-size:15px;font-weight:650;opacity:1;line-height:1.3}
-  .lang select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 10px;font:inherit;cursor:pointer}
-  .btn.doc{background:var(--panel);border-color:var(--line)}
-  nav.menu{display:flex;gap:2px;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:22px}
-  nav.menu a{color:var(--fg);padding:8px 14px;border-radius:6px}
-  nav.menu a:hover,nav.menu a.on{background:var(--panel);text-decoration:none}
-  nav.menu .sp{margin-left:auto}
-  .notice{background:#2f2531;border:1px solid #4a3442;border-radius:8px;padding:10px 14px;margin-bottom:22px;color:#f3d6e3}
-  .grid{display:grid;grid-template-columns:1fr 280px;gap:22px}
-  article{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:20px}
-  article .date{color:var(--muted);font-size:13px}
-  article h2{margin:2px 0 10px;font-size:22px}
-  article h3{font-size:16px;margin:16px 0 6px;color:var(--accent2)}
-  article ul{margin:6px 0;padding-left:20px}
-  .shot{display:block;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:#141418;padding:14px;color:var(--muted);font-family:Consolas,monospace;font-size:13px;white-space:pre}
-  .dlbox{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:8px}
-  aside .box{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
-  aside h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-  aside ul{list-style:none;margin:0;padding:0}aside li{padding:4px 0;border-bottom:1px solid #2f2f37}aside li:last-child{border:0}
-  .dls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}.dlc{border:1px solid var(--line);border-radius:10px;padding:14px;background:#141418;display:flex;flex-direction:column;gap:8px}.dlc h3{margin:0}.dlc p{margin:0;color:var(--muted);font-size:14px;flex:1}.dlc .btns{display:flex;gap:8px;flex-wrap:wrap}.dlc .btn{font-size:14px;padding:8px 12px}@media(max-width:860px){.dls{grid-template-columns:1fr}}
-  .stat{display:flex;justify-content:space-between}.stat b{color:var(--accent)}
-  footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 30px;color:var(--muted);font-size:13px}
-  @media(max-width:860px){.grid{grid-template-columns:1fr}.top{flex-wrap:wrap}.actions{margin-left:0}}
-</style>
+<meta name="theme-color" content="#0c0b0f">
+<title>OpenVI — ferramenta de mods do GTA VI</title>
+<meta name="description" content="OpenVI: abre, vê e modifica os ficheiros do GTA VI (Xbox Series X|S) — veículos, roupa, mapa 3D, animações, texturas, áudio e scripts, com mods em cópias para single-player e FiveM.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <a class="brand" href="index.html"><img src="logo.png" alt=""><div><b>OpenVI</b><small data-i18n="tagline"></small></div></a>
-    <div class="actions">
-      <span class="lang" id="lang"></span>
-      <a class="btn dl" href="https://github.com/rafaelfsilva17/openVI/releases/latest">⬇&nbsp;<div><span class="t" data-i18n="download"></span><span id="ver"></span></div></a>
-      <a class="btn doc" href="assets.html">📘 <span data-i18n="docs"></span></a>
+<header class="top"></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="brand"><img src="logo.png" alt=""><h1>OpenVI<small data-i18n="tagline"></small></h1></div>
+    <p class="pitch" data-i18n="hero_pitch"></p>
+    <div class="cta">
+      <a class="btn primary big" id="dlbig" href="https://github.com/rafaelfsilva17/openVI/releases/latest"><span>⬇</span><span class="stack"><span data-i18n="download"></span><span class="sub" id="dlver"></span></span></a>
+      <a class="btn ghost big" href="docs.html" data-i18n="nav_docs"></a>
     </div>
+    <div class="facts" id="facts"></div>
   </div>
-  <nav class="menu">
-    <a class="on" href="index.html" data-i18n="news"></a>
-    <a href="#downloads" data-i18n="dl_nav"></a>
-    <a href="assets.html" data-i18n="docs"></a>
-    <a href="formatos.html">Formatos</a>
-    <a href="assets.html#vehicles" data-i18n="Veículos"></a>
-    <a href="assets.html#peds" data-i18n="Peds"></a>
-    <a href="assets.html#weapons" data-i18n="Armas"></a>
-    <a href="assets.html#anims" data-i18n="Animações"></a>
-    <a href="assets.html#where" data-i18n="where"></a>
-    <a href="assets.html#hash" data-i18n="hashes"></a>
-    <a class="sp" href="https://github.com/rafaelfsilva17/openVI">GitHub</a>
-  </nav>
-  <div class="notice" data-i18n="readonly"></div>
-  <div class="grid">
-    <main>
-      <article id="downloads">
-        <div class="date" data-i18n="dl_nav"></div>
-        <h2 data-i18n="dl_t"></h2>
-        <p data-i18n="dl_l"></p>
-        <div class="dls">
-          <div class="dlc"><h3 data-i18n="port_t"></h3><p data-i18n="port_b"></p><div class="btns">
-            <a class="btn dl" href="https://github.com/gamingwithhomie/larp/releases/latest" target="_blank" rel="noopener" data-i18n="port_dl"></a>
-            <a class="btn doc" href="https://moesuito-dev.github.io/porto-site/" target="_blank" rel="noopener" data-i18n="port_site"></a></div></div>
-          <div class="dlc"><h3>SixM</h3><p data-i18n="sixm_b"></p><div class="btns">
-            <a class="btn dl" href="https://github.com/rafaelfsilva17/SixM/releases/tag/client-latest" target="_blank" rel="noopener" data-i18n="sixm_client"></a>
-            <a class="btn doc" href="https://github.com/rafaelfsilva17/SixM/releases/tag/server-latest" target="_blank" rel="noopener" data-i18n="sixm_server"></a></div></div>
-          <div class="dlc"><h3 data-i18n="buy_t"></h3><p data-i18n="buy_b"></p><div class="btns">
-            <a class="btn dl" href="https://www.playstation.com/games/grand-theft-auto-vi/" target="_blank" rel="noopener">PlayStation 5</a>
-            <a class="btn dl" href="https://www.xbox.com/games/store/grand-theft-auto-vi/9p3h4968grsm" target="_blank" rel="noopener">Xbox Series X|S</a></div></div>
-        </div>
-      </article>
-      <article>
-        <div class="date"><span data-i18n="version"></span> 4.5</div>
-        <h2 data-i18n="p44_t"></h2>
-        <p data-i18n="p44_b"></p>
-        <h3 data-i18n="p44_h"></h3>
-        <p data-i18n="p44_c"></p>
-        <div class="dlbox"><a class="btn doc" href="assets.html" data-i18n="opendocs"></a><span style="color:var(--muted)" data-i18n="gen_hint"></span></div>
-      </article>
-      <article>
-        <div class="date"><span data-i18n="version"></span> 4.3</div>
-        <h2 data-i18n="p43_t"></h2>
-        <ul data-i18n="p43_b"></ul>
-      </article>
-      <article>
-        <div class="date" data-i18n="features"></div>
-        <h2 data-i18n="feat_t"></h2>
-        <div data-i18n="feat_b"></div>
-      </article>
-    </main>
-    <aside>
-      <div class="box"><h4 data-i18n="docs"></h4><ul id="stats"><li><a href="assets.html" data-i18n="open"></a></li></ul></div>
-      <div class="box"><h4 data-i18n="help"></h4><ul>
-        <li><a href="assets.html#hash" data-i18n="h_calc"></a></li>
-        <li><a href="assets.html#where" data-i18n="h_where"></a></li>
-        <li><a href="formatos.html">Formatos do GTA VI e fontes (atualizado)</a></li>
-        <li><a href="https://github.com/rafaelfsilva17/openVI/blob/main/docs/FORMATOS.md" data-i18n="h_notes"></a></li>
-        <li><a href="https://github.com/rafaelfsilva17/openVI/issues" data-i18n="h_bug"></a></li>
-      </ul></div>
-      <div class="box"><h4 data-i18n="data"></h4><ul><li id="gen" style="color:var(--muted)">—</li></ul></div>
-    </aside>
+  <div class="shotframe"><img id="heroshot" src="img/app/veiculo.jpg" alt="OpenVI" data-zoom onerror="this.onerror=null;this.src='img/veh/thrax.jpg'"></div>
+</div></div>
+
+<section style="padding-top:20px"><div class="wrap">
+  <form class="gsearch" id="gs" autocomplete="off">
+    <input id="gq" type="search" data-i18n-ph="gs_ph">
+    <button class="btn ghost" type="submit" data-i18n="gs_docs"></button>
+    <button class="btn primary" type="button" id="gopen" data-i18n="open_app"></button>
+  </form>
+</div></section>
+
+<section id="features" class="alt"><div class="wrap">
+  <div class="kicker" data-i18n="feat_k"></div>
+  <h2 class="title" data-i18n="feat_t"></h2>
+  <p class="lead" data-i18n="feat_l"></p>
+  <div class="features">
+    <div class="feature"><div class="ic">🗂️</div><h3 data-i18n="ft1_t"></h3><p data-i18n="ft1_b"></p></div>
+    <div class="feature"><div class="ic">🚗</div><h3 data-i18n="ft2_t"></h3><p data-i18n="ft2_b"></p></div>
+    <div class="feature"><div class="ic">🗺️</div><h3 data-i18n="ft3_t"></h3><p data-i18n="ft3_b"></p></div>
+    <div class="feature"><div class="ic">🕺</div><h3 data-i18n="ft4_t"></h3><p data-i18n="ft4_b"></p></div>
+    <div class="feature"><div class="ic">👕</div><h3 data-i18n="ft5_t"></h3><p data-i18n="ft5_b"></p></div>
+    <div class="feature"><div class="ic">🎬</div><h3 data-i18n="ft6_t"></h3><p data-i18n="ft6_b"></p></div>
   </div>
-  <footer><span data-i18n="footer"></span> TheSilva.</footer>
-</div>
+</div></section>
+
+<section id="shots"><div class="wrap">
+  <div class="kicker" data-i18n="shots_k"></div>
+  <h2 class="title" data-i18n="shots_t"></h2>
+  <p class="lead" data-i18n="shots_l"></p>
+  <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="news" class="alt"><div class="wrap">
+  <div class="kicker" data-i18n="news_k"></div>
+  <h2 class="title" data-i18n="news_t"></h2>
+  <div class="news" id="newslist"></div>
+  <p style="margin-top:18px"><a href="https://github.com/rafaelfsilva17/openVI/blob/main/CHANGELOG.md" data-i18n="news_more"></a></p>
+</div></section>
+
+<section id="downloads"><div class="wrap">
+  <div class="kicker" data-i18n="dl_k"></div>
+  <h2 class="title" data-i18n="dl_t"></h2>
+  <p class="lead" data-i18n="dl_l"></p>
+  <div class="dls">
+    <div class="dlc"><h3 data-i18n="port_t"></h3><p data-i18n="port_b"></p><div class="btns">
+      <a class="btn primary small" href="https://github.com/gamingwithhomie/larp/releases/latest" target="_blank" rel="noopener" data-i18n="port_dl"></a>
+      <a class="btn ghost small" href="https://moesuito-dev.github.io/porto-site/" target="_blank" rel="noopener" data-i18n="port_site"></a></div></div>
+    <div class="dlc"><h3>SixM</h3><p data-i18n="sixm_b"></p><div class="btns">
+      <a class="btn primary small" href="https://github.com/rafaelfsilva17/SixM/releases/tag/client-latest" target="_blank" rel="noopener" data-i18n="sixm_client"></a>
+      <a class="btn ghost small" href="https://github.com/rafaelfsilva17/SixM/releases/tag/server-latest" target="_blank" rel="noopener" data-i18n="sixm_server"></a></div></div>
+    <div class="dlc" id="buy"><h3 data-i18n="buy_t"></h3><p data-i18n="buy_b"></p>
+      <div class="store">
+        <label style="font-size:13px;color:var(--muted)"><span data-i18n="buy_region"></span>: <select id="region" class="lang" style="background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 6px"></select></label>
+        <div class="storerow"><div class="plat ps">PS</div><div><div class="nm">PlayStation 5</div></div><div class="pr" id="pr_ps"></div><a class="btn primary" id="go_ps" target="_blank" rel="noopener" data-i18n="buy_go"></a></div>
+        <div class="storerow"><div class="plat xb">XB</div><div><div class="nm">Xbox Series X|S</div></div><div class="pr" id="pr_xb"></div><a class="btn primary" id="go_xb" target="_blank" rel="noopener" data-i18n="buy_go"></a></div>
+      </div></div>
+  </div>
+</div></section>
+
+<footer class="foot"></footer>
+
 <script src="i18n.js"></script>
-<script src="data.js"></script>
+<script src="site.js"></script>
 <script>
-  const D = window.OPENVI_DATA;
-  function draw(){
-    applyI18n();
-    document.getElementById("ver").textContent = D && D.version ? T("version") + " " + D.version : T("latest");
-    if (!D) return;
-    const c = {}; D.names.forEach(n => c[n.Category] = (c[n.Category] || 0) + 1);
-    const map = {"Veículos":"vehicles","Peds":"peds","Armas":"weapons","Animações":"anims","Objetos":"objects"};
-    document.getElementById("stats").innerHTML = Object.keys(map).filter(k => c[k]).map(k => `<li class="stat"><a href="assets.html#${map[k]}">${T(k)}</a><b>${c[k].toLocaleString()}</b></li>`).join("") +
-      `<li class="stat"><a href="assets.html#where">${T("paths")}</a><b>${D.catalog.length.toLocaleString()}</b></li>`;
-    document.getElementById("gen").textContent = (D.game || "") + " — " + T("generated") + " " + (D.generated || "");
-  }
-  openviLangPicker(document.getElementById("lang"), draw);
-  draw();
+const SHOTS = [["veiculo","ft2_t"],["animacoes","ft4_t"],["mapa","ft3_t"],["main","ft1_t"],["pesquisa","open_app"],["scripts","ft6_t"]];
+const NEWS = [["5.19","n11"],["5.17–5.19","n1"],["5.18","n2"],["5.18","n3"],["5.18","n4"],["5.18","n5"],["5.17","n6"],["5.17–5.18","n7"],["5.18","n8"],["5.17","n9"],["5.17","n10"]];
+const REGIONS = {PT:["pt-pt","pt-PT"],US:["en-us","en-US"],GB:["en-gb","en-GB"],ES:["es-es","es-ES"],FR:["fr-fr","fr-FR"],DE:["de-de","de-DE"]};
+const LANG_REGION = ["PT","US","ES","FR","DE"];
+let release = null, prices = null, xboxLive = {}, region = null;
+
+function fmtPrice(v, cur){ try { return new Intl.NumberFormat(REGIONS[region][1], {style:"currency", currency:cur}).format(v); } catch(e) { return v + " " + cur; } }
+function ago(iso){
+  if (!iso) return ""; const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+  return m < 60 ? T("buy_ago_m", {n:m}) : m < 2880 ? T("buy_ago_h", {n:Math.round(m / 60)}) : T("buy_ago_d", {n:Math.round(m / 1440)});
+}
+function storePs(){ return "https://store.playstation.com/" + REGIONS[region][0] + "/concept/10000730"; }
+function storeXb(){ return "https://www.xbox.com/" + REGIONS[region][1] + "/games/store/grand-theft-auto-vi/9np019g7nzxt"; }
+function drawPrices(){
+  const ps = prices && prices.playstation && prices.playstation[region], xbJ = prices && prices.xbox && prices.xbox[region], xb = xboxLive[region] || xbJ;
+  const cell = (e, live) => e && e.price > 0 ? `<b>${fmtPrice(e.price, e.currency)}</b><span>${e.ultimate ? T("buy_ult") + " " + fmtPrice(e.ultimate, e.currency) + " · " : ""}${live ? T("buy_live") : T("buy_upd") + " " + ago(e.checked || (prices && prices.updated))}</span>` : `<span>${T("buy_see")}</span>`;
+  $("pr_ps").innerHTML = cell(ps, false); $("pr_xb").innerHTML = cell(xb, !!xboxLive[region]);
+  $("go_ps").href = (ps && ps.url) || storePs(); $("go_xb").href = storeXb();
+}
+async function loadXbox(r){
+  // A Microsoft permite ler o catálogo diretamente a partir deste site (CORS): preço ao vivo da edição normal.
+  try {
+    const u = "https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9NP019G7NZXT,9PN8DW2WTFF8&market=" + r + "&languages=" + REGIONS[r][1] + "&MS-CV=DGU1mcuYo0WMMp+F.1";
+    const d = await (await fetch(u)).json(); const out = {};
+    for (const p of d.Products || []) {
+      for (const s of p.DisplaySkuAvailabilities || []) for (const a of s.Availabilities || [])
+        if ((a.Actions || []).includes("Purchase") && a.OrderManagementData && a.OrderManagementData.Price && a.OrderManagementData.Price.ListPrice > 0) {
+          const pr = a.OrderManagementData.Price;
+          if (p.ProductId === "9NP019G7NZXT" && !out.price) { out.price = pr.ListPrice; out.currency = pr.CurrencyCode; }
+          if (p.ProductId === "9PN8DW2WTFF8" && !out.ultimate) out.ultimate = pr.ListPrice;
+        }
+    }
+    if (out.price) { xboxLive[r] = out; if (r === region) drawPrices(); }
+  } catch(e) {}
+}
+function draw(){
+  siteHeader("home", draw); siteFooter(); applyI18n();
+  $("dlver").textContent = release ? T("version") + " " + release.tag + " · " + T("win") : T("win");
+  $("facts").innerHTML = [["271","f_veh"],["761 813","f_anim"],["2 713","f_peds"],["5","f_langs"]].map(f => `<div><b>${f[0]}</b>${T(f[1])}</div>`).join("");
+  $("gallery").innerHTML = SHOTS.map(s => `<figure><img loading="lazy" src="img/app/${s[0]}.jpg" alt="" data-zoom onerror="this.closest('figure').remove()"><figcaption>${T(s[1])}</figcaption></figure>`).join("");
+  $("newslist").innerHTML = NEWS.map(n => `<div class="newsitem"><span class="ver">${T("version")} ${n[0]}</span><h3>${T(n[1] + "_t")}</h3><p>${T(n[1] + "_b")}</p></div>`).join("");
+  if (!region) { let r = null; try { r = localStorage.getItem("openvi.region"); } catch(e) {} region = REGIONS[r] ? r : LANG_REGION[openviLang()]; }
+  $("region").innerHTML = Object.keys(REGIONS).map(r => `<option ${r === region ? "selected" : ""}>${r}</option>`).join("");
+  $("region").onchange = e => { region = e.target.value; try { localStorage.setItem("openvi.region", region); } catch(x) {} drawPrices(); if (!xboxLive[region]) loadXbox(region); };
+  drawPrices(); lightbox();
+}
+$("gs").onsubmit = e => { e.preventDefault(); const q = $("gq").value.trim(); location.href = "docs.html#search=" + encodeURIComponent(q); };
+$("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(openviUrl("q", q)); else $("gq").focus(); };
+draw();
+fetch("https://api.github.com/repos/rafaelfsilva17/openVI/releases/latest").then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return; const exe = (j.assets || []).find(a => /\.(exe|zip)$/i.test(a.name));
+  release = { tag: (j.tag_name || "").replace(/^v/i, ""), url: exe ? exe.browser_download_url : j.html_url };
+  $("dlbig").href = release.url; draw();
+}).catch(() => {});
+fetch("precos.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(j => { prices = j; drawPrices(); }).catch(() => {});
+loadXbox(region);
 </script>
 </body>
 </html>

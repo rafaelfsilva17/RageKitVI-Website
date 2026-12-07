@@ -1,0 +1,51 @@
+name: Preços GTA VI
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # a cada 6 horas (minuto 17 para evitar o pico da hora certa)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precos
+  cancel-in-progress: false
+
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        continue-on-error: true
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        continue-on-error: true
+        with:
+          node-version: 20
+
+      - name: Ler preços (Xbox + PlayStation)
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PRECOS_OUT: ${{ github.workspace }}/precos.json
+        run: node .github/scripts/precos.mjs || true
+
+      - name: Commit e push se precos.json mudou
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add precos.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Sem alterações."
+          else
+            git commit -m "Preços atualizados" || true
+            git pull --rebase --autostash || true
+            git push || true
+          fi
+          exit 0
