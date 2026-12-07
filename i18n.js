@@ -1,6 +1,18 @@
 // OpenVI site translations — same languages as the app (Português, English, Español, Français, Deutsch).
 window.OPENVI_LANGS = [["pt","Português","🇵🇹"],["en","English","🇬🇧"],["es","Español","🇪🇸"],["fr","Français","🇫🇷"],["de","Deutsch","🇩🇪"]];
 window.OPENVI_I18N = {
+ dl_nav:["Transferências","Downloads","Descargas","Téléchargements","Downloads"],
+ dl_t:["Transferências: port, SixM e o jogo","Downloads: port, SixM and the game","Descargas: port, SixM y el juego","Téléchargements : port, SixM et le jeu","Downloads: Port, SixM und das Spiel"],
+ dl_l:["Precisas da tua própria cópia do jogo. Nenhum destes projetos inclui ficheiros do jogo.","You need your own copy of the game. None of these projects includes game files.","Necesitas tu propia copia del juego. Ninguno de estos proyectos incluye archivos del juego.","Il te faut ta propre copie du jeu. Aucun de ces projets n'inclut de fichiers du jeu.","Du brauchst deine eigene Kopie des Spiels. Keines dieser Projekte enthält Spieldateien."],
+ port_t:["Port para PC (larp)","PC port (larp)","Port para PC (larp)","Port PC (larp)","PC-Port (larp)"],
+ port_b:["Corre no PC a versão Xbox 1.0.2.1 do jogo a partir da tua cópia. É a base do projeto Porto.","Runs the game's Xbox 1.0.2.1 build on PC from your own copy. It is the base of the Porto project.","Ejecuta en PC la versión Xbox 1.0.2.1 del juego a partir de tu copia. Es la base del proyecto Porto.","Lance sur PC la version Xbox 1.0.2.1 du jeu à partir de ta copie. C'est la base du projet Porto.","Startet die Xbox-Version 1.0.2.1 des Spiels auf dem PC aus deiner Kopie. Basis des Porto-Projekts."],
+ port_dl:["⬇ Descarregar o larp","⬇ Download larp","⬇ Descargar larp","⬇ Télécharger larp","⬇ larp herunterladen"],
+ port_site:["Projeto Porto","Porto project","Proyecto Porto","Projet Porto","Porto-Projekt"],
+ sixm_b:["Multijogador ao estilo do FiveM: launcher com servidores, voz por proximidade, scripts Lua e menu F11.","FiveM-style multiplayer: launcher with servers, proximity voice, Lua scripts and F11 menu.","Multijugador al estilo de FiveM: launcher con servidores, voz por proximidad, scripts Lua y menú F11.","Multijoueur façon FiveM : launcher avec serveurs, voix de proximité, scripts Lua et menu F11.","Multiplayer im FiveM-Stil: Launcher mit Servern, Näherungs-Voice, Lua-Skripte und F11-Menü."],
+ sixm_client:["⬇ Launcher (jogadores)","⬇ Launcher (players)","⬇ Launcher (jugadores)","⬇ Launcher (joueurs)","⬇ Launcher (Spieler)"],
+ sixm_server:["⬇ Servidor","⬇ Server","⬇ Servidor","⬇ Serveur","⬇ Server"],
+ buy_t:["Comprar o jogo","Buy the game","Comprar el juego","Acheter le jeu","Spiel kaufen"],
+ buy_b:["Grand Theft Auto VI nas lojas oficiais da PlayStation e da Xbox.","Grand Theft Auto VI on the official PlayStation and Xbox stores.","Grand Theft Auto VI en las tiendas oficiales de PlayStation y Xbox.","Grand Theft Auto VI sur les boutiques officielles PlayStation et Xbox.","Grand Theft Auto VI in den offiziellen PlayStation- und Xbox-Stores."],
  tagline:["Explorador de ficheiros do Grand Theft Auto VI","File explorer for Grand Theft Auto VI","Explorador de archivos de Grand Theft Auto VI","Explorateur de fichiers de Grand Theft Auto VI","Datei-Explorer für Grand Theft Auto VI"],
  download:["Download OpenVI","Download OpenVI","Descargar OpenVI","Télécharger OpenVI","OpenVI herunterladen"],
  latest:["última versão","latest version","última versión","dernière version","neueste Version"],

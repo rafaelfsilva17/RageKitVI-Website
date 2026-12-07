@@ -38,6 +38,7 @@
   aside .box{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
   aside h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   aside ul{list-style:none;margin:0;padding:0}aside li{padding:4px 0;border-bottom:1px solid #2f2f37}aside li:last-child{border:0}
+  .dls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}.dlc{border:1px solid var(--line);border-radius:10px;padding:14px;background:#141418;display:flex;flex-direction:column;gap:8px}.dlc h3{margin:0}.dlc p{margin:0;color:var(--muted);font-size:14px;flex:1}.dlc .btns{display:flex;gap:8px;flex-wrap:wrap}.dlc .btn{font-size:14px;padding:8px 12px}@media(max-width:860px){.dls{grid-template-columns:1fr}}
   .stat{display:flex;justify-content:space-between}.stat b{color:var(--accent)}
   footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 30px;color:var(--muted);font-size:13px}
   @media(max-width:860px){.grid{grid-template-columns:1fr}.top{flex-wrap:wrap}.actions{margin-left:0}}
@@ -55,6 +56,7 @@
   </div>
   <nav class="menu">
     <a class="on" href="index.html" data-i18n="news"></a>
+    <a href="#downloads" data-i18n="dl_nav"></a>
     <a href="assets.html" data-i18n="docs"></a>
     <a href="formatos.html">Formatos</a>
     <a href="assets.html#vehicles" data-i18n="Veículos"></a>
@@ -68,6 +70,22 @@
   <div class="notice" data-i18n="readonly"></div>
   <div class="grid">
     <main>
+      <article id="downloads">
+        <div class="date" data-i18n="dl_nav"></div>
+        <h2 data-i18n="dl_t"></h2>
+        <p data-i18n="dl_l"></p>
+        <div class="dls">
+          <div class="dlc"><h3 data-i18n="port_t"></h3><p data-i18n="port_b"></p><div class="btns">
+            <a class="btn dl" href="https://github.com/gamingwithhomie/larp/releases/latest" target="_blank" rel="noopener" data-i18n="port_dl"></a>
+            <a class="btn doc" href="https://moesuito-dev.github.io/porto-site/" target="_blank" rel="noopener" data-i18n="port_site"></a></div></div>
+          <div class="dlc"><h3>SixM</h3><p data-i18n="sixm_b"></p><div class="btns">
+            <a class="btn dl" href="https://github.com/rafaelfsilva17/SixM/releases/tag/client-latest" target="_blank" rel="noopener" data-i18n="sixm_client"></a>
+            <a class="btn doc" href="https://github.com/rafaelfsilva17/SixM/releases/tag/server-latest" target="_blank" rel="noopener" data-i18n="sixm_server"></a></div></div>
+          <div class="dlc"><h3 data-i18n="buy_t"></h3><p data-i18n="buy_b"></p><div class="btns">
+            <a class="btn dl" href="https://www.playstation.com/games/grand-theft-auto-vi/" target="_blank" rel="noopener">PlayStation 5</a>
+            <a class="btn dl" href="https://www.xbox.com/games/store/grand-theft-auto-vi/9p3h4968grsm" target="_blank" rel="noopener">Xbox Series X|S</a></div></div>
+        </div>
+      </article>
       <article>
         <div class="date"><span data-i18n="version"></span> 4.5</div>
         <h2 data-i18n="p44_t"></h2>
