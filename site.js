@@ -60,7 +60,7 @@
     const links = [["index.html","nav_home","home"],["index.html#features","nav_features","features"],["index.html#downloads","nav_dl","downloads"],["docs.html","nav_docs","docs"]];
     h.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="">RageKitVI</a>
       <nav class="main" id="mainnav">${links.map(l => `<a href="${l[0]}" class="${l[2] === active ? "on" : ""}" data-i18n="${l[1]}"></a>`).join("")}</nav>
-      <div class="right"><span class="lang" id="lang"></span><span id="curpick"></span>${window.RAGEKITVI_DONATE ? `<a class="btn donate small" href="${esc(window.RAGEKITVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}<a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/RageKitVI/releases/latest" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
+      <div class="right"><span class="lang" id="lang"></span><span id="curpick"></span>${window.RAGEKITVI_DONATE ? `<a class="btn donate small" href="${esc(window.RAGEKITVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}<a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/RageKitVI/releases/download/v5.21/RageKitVI-v5.21.exe" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
     $("menubtn").onclick = () => $("mainnav").classList.toggle("open");
     ragekitviLangPicker($("lang"), onLang);
     ragekitviCurPicker($("curpick"), onLang || (() => {}));
@@ -71,7 +71,7 @@
     const don = window.RAGEKITVI_DONATE ? `<a href="${esc(window.RAGEKITVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : "";
     f.innerHTML = `<div class="wrap"><div class="fcols">
       <div class="fbrand"><a class="logo" href="index.html"><img src="logo.png" alt="">RageKitVI</a><p data-i18n="tagline"></p></div>
-      <div><h4 data-i18n="fc_prod"></h4><a href="${gh}/releases/latest" data-i18n="dl_short"></a><a href="index.html#features" data-i18n="nav_features"></a></div>
+      <div><h4 data-i18n="fc_prod"></h4><a href="https://github.com/rafaelfsilva17/RageKitVI/releases/download/v5.21/RageKitVI-v5.21.exe" data-i18n="dl_short"></a><a href="index.html#features" data-i18n="nav_features"></a></div>
       <div><h4 data-i18n="fc_res"></h4><a href="docs.html" data-i18n="nav_docs"></a><a href="formatos.html" data-i18n="cat_formats"></a><a href="index.html#faq" data-i18n="faq_t"></a></div>
       <div><h4 data-i18n="fc_proj"></h4><a href="${gh}">GitHub</a><a href="${gh}/blob/main/LICENSE" data-i18n="license"></a>${don}</div>
     </div><div class="fbottom"><span>© 2026 RageKitVI</span><span data-i18n="f_legal"></span></div></div>`;
