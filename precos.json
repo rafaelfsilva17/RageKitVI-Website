@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T10:56:07Z",
+  "updated": "2026-12-08T23:33:42Z",
   "xbox": {
     "PT": {
       "price": 79.99,
@@ -7,7 +7,7 @@
       "edition": "Standard",
       "url": "https://www.xbox.com/pt-PT/games/store/grand-theft-auto-vi/9np019g7nzxt",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "US": {
       "price": 79.99,
@@ -15,7 +15,7 @@
       "edition": "Standard",
       "url": "https://www.xbox.com/en-US/games/store/grand-theft-auto-vi/9np019g7nzxt",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "GB": {
       "price": 69.99,
@@ -23,7 +23,7 @@
       "edition": "Standard",
       "url": "https://www.xbox.com/en-GB/games/store/grand-theft-auto-vi/9np019g7nzxt",
       "ultimate": 89.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "ES": {
       "price": 79.99,
@@ -31,7 +31,7 @@
       "edition": "Standard",
       "url": "https://www.xbox.com/es-ES/games/store/grand-theft-auto-vi/9np019g7nzxt",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "FR": {
       "price": 79.99,
@@ -39,7 +39,7 @@
       "edition": "Standard",
       "url": "https://www.xbox.com/fr-FR/games/store/grand-theft-auto-vi/9np019g7nzxt",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "DE": {
       "price": 79.99,
@@ -47,7 +47,7 @@
       "edition": "Standard",
       "url": "https://www.xbox.com/de-DE/games/store/grand-theft-auto-vi/9np019g7nzxt",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     }
   },
   "playstation": {
@@ -57,7 +57,7 @@
       "edition": "Standard",
       "url": "https://store.playstation.com/pt-pt/concept/10000730",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "US": {
       "price": 79.99,
@@ -65,7 +65,7 @@
       "edition": "Standard",
       "url": "https://store.playstation.com/en-us/concept/10000730",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "GB": {
       "price": 69.99,
@@ -73,7 +73,7 @@
       "edition": "Standard",
       "url": "https://store.playstation.com/en-gb/concept/10000730",
       "ultimate": 89.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "ES": {
       "price": 79.99,
@@ -81,7 +81,7 @@
       "edition": "Standard",
       "url": "https://store.playstation.com/es-es/concept/10000730",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "FR": {
       "price": 79.99,
@@ -89,7 +89,7 @@
       "edition": "Standard",
       "url": "https://store.playstation.com/fr-fr/concept/10000730",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     },
     "DE": {
       "price": 79.99,
@@ -97,7 +97,7 @@
       "edition": "Standard",
       "url": "https://store.playstation.com/de-de/concept/10000730",
       "ultimate": 99.99,
-      "checked": "2026-12-08T10:56:07Z"
+      "checked": "2026-12-08T23:33:42Z"
     }
   }
 }
