@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0b0f">
-<title>OpenVI — ferramenta de mods do GTA VI</title>
-<meta name="description" content="OpenVI: abre, vê e modifica os ficheiros do GTA VI (Xbox Series X|S) — veículos, roupa, mapa 3D, animações, texturas, áudio e scripts, com mods em cópias para single-player e FiveM.">
+<title>RageKitVI — ferramenta de mods do GTA VI</title>
+<meta name="description" content="RageKitVI: abre, vê e modifica os ficheiros do GTA VI (Xbox Series X|S) — veículos, roupa, mapa 3D, animações, texturas, áudio e scripts, com mods em cópias para single-player e FiveM.">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,10 +15,10 @@
 <div class="hero"><div class="wrap">
   <div>
     <span class="eyebrow" data-i18n="hero_badge"></span>
-    <div class="brand"><img src="logo.png" alt=""><h1>OpenVI<small data-i18n="tagline"></small></h1></div>
+    <div class="brand"><img src="logo.png" alt=""><h1>RageKitVI<small data-i18n="tagline"></small></h1></div>
     <p class="pitch" data-i18n="hero_pitch"></p>
     <div class="cta">
-      <a class="btn primary big" id="dlbig" href="https://github.com/rafaelfsilva17/openVI/releases/latest"><span data-icon="download"></span><span class="stack"><span data-i18n="download"></span><span class="sub" id="dlver"></span></span></a>
+      <a class="btn primary big" id="dlbig" href="https://github.com/rafaelfsilva17/RageKitVI/releases/latest"><span data-icon="download"></span><span class="stack"><span data-i18n="download"></span><span class="sub" id="dlver"></span></span></a>
       <a class="btn donate big" id="donatehero" target="_blank" rel="noopener" hidden><span data-i18n="donate"></span></a>
       <a class="btn ghost big" id="docshero" href="docs.html" data-i18n="nav_docs"></a>
     </div>
@@ -49,7 +49,7 @@
 <section id="news"><div class="wrap">
   <div class="kicker" data-i18n="news_k"></div>
   <div class="release">
-    <div class="relhead"><h2 class="title">OpenVI 5.21</h2><span class="relbadge" id="relbadge"></span></div>
+    <div class="relhead"><h2 class="title">RageKitVI 5.21</h2><span class="relbadge" id="relbadge"></span></div>
     <p class="lead" data-i18n="rel_l"></p>
     <ul class="rel-list" id="rellist"></ul>
     <button class="btn ghost small" type="button" id="clbtn" aria-expanded="false" aria-controls="changelog"><span id="cllabel" data-i18n="news_more"></span></button>
@@ -167,7 +167,7 @@ if (location.hash === "#changelog") { toggleChangelog(); setTimeout(() => $("new
 $("gs").onsubmit = e => { e.preventDefault(); const q = $("gq").value.trim(); location.href = "docs.html#search=" + encodeURIComponent(q); };
 $("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(openviUrl("q", q)); else $("gq").focus(); };
 draw();
-fetch("https://api.github.com/repos/rafaelfsilva17/openVI/releases/latest").then(r => r.ok ? r.json() : null).then(j => {
+fetch("https://api.github.com/repos/rafaelfsilva17/RageKitVI/releases/latest").then(r => r.ok ? r.json() : null).then(j => {
   if (!j) return; const exe = (j.assets || []).find(a => /\.(exe|zip)$/i.test(a.name));
   release = { tag: (j.tag_name || "").replace(/^v/i, ""), url: exe ? exe.browser_download_url : j.html_url };
   $("dlbig").href = release.url; draw();

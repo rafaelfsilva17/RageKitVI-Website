@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0b0f">
-<title>Formatos do GTA VI e de onde vem cada informação — OpenVI</title>
+<title>Formatos do GTA VI e de onde vem cada informação — RageKitVI</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,7 @@
     <nav class="side" id="side"></nav>
     <main>
       <div class="dochead"><h1 data-i18n="fm_t"></h1><p data-i18n="fm_l"></p>
-        <p><a href="https://github.com/rafaelfsilva17/openVI/blob/main/docs/FORMATOS.md" data-i18n="fm_full"></a></p></div>
+        <p><a href="https://github.com/rafaelfsilva17/RageKitVI" data-i18n="fm_full"></a></p></div>
       <div id="list"></div>
     </main>
   </div>
@@ -34,7 +34,7 @@ function draw(){
   const badge = s => s === "v" ? `<span class="badge v">${T("fm_v")}</span>` : s === "i" ? `<span class="badge i">${T("fm_i")}</span>` : `<span class="badge v">${T("fm_v")}</span> <span class="badge i">${T("fm_i")}</span>`;
   $("list").innerHTML = G.map(g => {
     const items = F.filter(f => f.group === g[0]); if (!items.length) return "";
-    return `<h2 id="g_${g[0]}" style="margin:26px 0 12px;font-size:22px">${g[1][L]}</h2>` + items.map(f => `<div class="fmt" id="${esc(f.id)}"><h2>${esc(f.title[L])} <span style="font-size:13px;color:var(--dim);font-weight:500">OpenVI ${esc(f.version || "")}</span></h2>${badge(f.status)}<p>${esc(f.body[L])}</p><div class="src">${T("fm_src")}: <code>${esc(f.src || "")}</code></div></div>`).join("");
+    return `<h2 id="g_${g[0]}" style="margin:26px 0 12px;font-size:22px">${g[1][L]}</h2>` + items.map(f => `<div class="fmt" id="${esc(f.id)}"><h2>${esc(f.title[L])} <span style="font-size:13px;color:var(--dim);font-weight:500">RageKitVI ${esc(f.version || "")}</span></h2>${badge(f.status)}<p>${esc(f.body[L])}</p><div class="src">${T("fm_src")}: <code>${esc(f.src || "")}</code></div></div>`).join("");
   }).join("");
 }
 draw();

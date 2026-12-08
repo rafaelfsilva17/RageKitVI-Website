@@ -15,7 +15,7 @@ window.OPENVI_CHANGELOG = [
   "Primeira versão do mapa novo",
   "Modelos com peças maiores e colisão côncava"]},
  {v:"5.19", items:[
-  "Botão «Abrir no OpenVI» no site",
+  "Botão «Abrir no RageKitVI» no site",
   "Mapa do mundo mais rápido e com as texturas certas",
   "Instalar vários packs de mods juntos",
   "Veículo addon completo",
@@ -32,5 +32,5 @@ window.OPENVI_CHANGELOG = [
   "Vídeos: ver, exportar e trocar",
   "Editar veículos em alta resolução",
   "Mods sempre gravados em cópias, na pasta mods",
-  "Ícone do OpenVI em todas as janelas"]}
+  "Ícone do RageKitVI em todas as janelas"]}
 ];

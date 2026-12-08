@@ -1,4 +1,4 @@
-// OpenVI — comportamento partilhado (cabeçalho, língua, links openvi://, pesquisa global, lightbox).
+// RageKitVI — comportamento partilhado (cabeçalho, língua, links ragekitvi://, pesquisa global, lightbox).
 (function(){
   const $ = id => document.getElementById(id);
   window.$ = $;
@@ -6,11 +6,11 @@
   window.OPENVI_DONATE = "";
   window.esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 
-  // Link para a app: openvi://pesquisa?q=… / openvi://abrir?caminho=… / openvi://abrir?hash=0x…
+  // Link para a app: ragekitvi://pesquisa?q=… / ragekitvi://abrir?caminho=… / ragekitvi://abrir?hash=0x…
   window.openviUrl = function(kind, value){
-    if (kind === "path") return "openvi://abrir?caminho=" + encodeURIComponent(value);
-    if (kind === "hash") return "openvi://abrir?hash=" + encodeURIComponent(value);
-    return "openvi://pesquisa?q=" + encodeURIComponent(value);
+    if (kind === "path") return "ragekitvi://abrir?caminho=" + encodeURIComponent(value);
+    if (kind === "hash") return "ragekitvi://abrir?hash=" + encodeURIComponent(value);
+    return "ragekitvi://pesquisa?q=" + encodeURIComponent(value);
   };
   // Abre o link; se a página não perder o foco (a app não abriu), mostra a dica com o Download.
   window.openInApp = function(url){
@@ -37,7 +37,7 @@
   });
 
 
-  // Ícones do site: desenhados para o OpenVI (SVG em linha, grelha 24×24, traço 1,75, pontas redondas, cor do texto/tema).
+  // Ícones do site: desenhados para o RageKitVI (SVG em linha, grelha 24×24, traço 1,75, pontas redondas, cor do texto/tema).
   const ICO = {
     archive: '<path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 12.5h8M8 15.5h5"/>',
     car: '<path d="M4 16.5V13l1.8-4.6A2 2 0 0 1 7.7 7h8.6a2 2 0 0 1 1.9 1.4L20 13v3.5a1 1 0 0 1-1 1h-1.5M6.5 17.5H5a1 1 0 0 1-1-1"/><path d="M4.5 12.5h15M9.5 17.5h5"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/>',
@@ -58,23 +58,23 @@
   window.siteHeader = function(active, onLang){
     const h = document.querySelector("header.top");
     const links = [["index.html","nav_home","home"],["index.html#features","nav_features","features"],["index.html#news","nav_news","news"],["index.html#downloads","nav_dl","downloads"],["docs.html","nav_docs","docs"]];
-    h.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="">OpenVI</a>
+    h.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="">RageKitVI</a>
       <nav class="main" id="mainnav">${links.map(l => `<a href="${l[0]}" class="${l[2] === active ? "on" : ""}" data-i18n="${l[1]}"></a>`).join("")}</nav>
-      <div class="right"><span class="lang" id="lang"></span><span id="curpick"></span>${window.OPENVI_DONATE ? `<a class="btn donate small" href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}<a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/openVI/releases/latest" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
+      <div class="right"><span class="lang" id="lang"></span><span id="curpick"></span>${window.OPENVI_DONATE ? `<a class="btn donate small" href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}<a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/RageKitVI/releases/latest" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
     $("menubtn").onclick = () => $("mainnav").classList.toggle("open");
     openviLangPicker($("lang"), onLang);
     openviCurPicker($("curpick"), onLang || (() => {}));
     fillIcons();
   };
   window.siteFooter = function(){
-    const f = document.querySelector("footer.foot"), gh = "https://github.com/rafaelfsilva17/openVI";
+    const f = document.querySelector("footer.foot"), gh = "https://github.com/rafaelfsilva17/RageKitVI";
     const don = window.OPENVI_DONATE ? `<a href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : "";
     f.innerHTML = `<div class="wrap"><div class="fcols">
-      <div class="fbrand"><a class="logo" href="index.html"><img src="logo.png" alt="">OpenVI</a><p data-i18n="tagline"></p></div>
+      <div class="fbrand"><a class="logo" href="index.html"><img src="logo.png" alt="">RageKitVI</a><p data-i18n="tagline"></p></div>
       <div><h4 data-i18n="fc_prod"></h4><a href="${gh}/releases/latest" data-i18n="dl_short"></a><a href="index.html#news" data-i18n="rel_notes"></a><a href="index.html#features" data-i18n="nav_features"></a></div>
       <div><h4 data-i18n="fc_res"></h4><a href="docs.html" data-i18n="nav_docs"></a><a href="formatos.html" data-i18n="cat_formats"></a><a href="index.html#faq" data-i18n="faq_t"></a></div>
       <div><h4 data-i18n="fc_proj"></h4><a href="${gh}">GitHub</a><a href="${gh}/blob/main/LICENSE" data-i18n="license"></a>${don}</div>
-    </div><div class="fbottom"><span>© 2026 OpenVI</span><span data-i18n="f_legal"></span></div></div>`;
+    </div><div class="fbottom"><span>© 2026 RageKitVI</span><span data-i18n="f_legal"></span></div></div>`;
   };
 
   // Lightbox das capturas
