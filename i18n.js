@@ -89,7 +89,7 @@ window.OPENVI_I18N = {
  plat_ok:["Disponível","Available","Disponible","Disponible","Verfügbar"],
  plat_soon:["Em breve","Coming soon","Próximamente","Bientôt","Demnächst"],
  plat_xb:["Ficheiros do jogo v1.0.2.1","Game files v1.0.2.1","Archivos del juego v1.0.2.1","Fichiers du jeu v1.0.2.1","Spieldateien v1.0.2.1"],
- plat_pc:["Quando o jogo sair para PC","When the game comes to PC","Cuando el juego salga en PC","Quand le jeu sortira sur PC","Wenn das Spiel für PC erscheint"],
+ plat_pc:["Computador","Computer","Ordenador","Ordinateur","Computer"],
  donate:["Apoiar o projeto","Support the project","Apoyar el proyecto","Soutenir le projet","Projekt unterstützen"],
  donate_b:["O OpenVI é gratuito e de código aberto. Se te ajuda nos teus mods, podes apoiar o desenvolvimento com um donativo.","OpenVI is free and open source. If it helps with your mods, you can support its development with a donation.","OpenVI es gratuito y de código abierto. Si te ayuda con tus mods, puedes apoyar el desarrollo con una donación.","OpenVI est gratuit et open source. S'il t'aide pour tes mods, tu peux soutenir son développement par un don.","OpenVI ist kostenlos und Open Source. Wenn es dir bei deinen Mods hilft, kannst du die Entwicklung mit einer Spende unterstützen."],
  // ---------- comprar ----------
@@ -188,12 +188,23 @@ window.OPENVI_FLAGS = {
   de: '<rect width="30" height="20" fill="#ffce00"/><rect width="30" height="13.34" fill="#d00"/><rect width="30" height="6.67" fill="#000"/>'
 };
 window.openviFlag = c => `<svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${window.OPENVI_FLAGS[c] || ""}</svg>`;
+// Moeda dos preços (escolha no cabeçalho, ao lado da língua).
+window.OPENVI_CURS = [["EUR","€","Euro"],["USD","$","US Dollar"],["GBP","£","Pound sterling"]];
+window.openviCur = function(){ let c = null; try { c = localStorage.getItem("openvi.cur"); } catch(e) {} if (window.OPENVI_CURS.some(x => x[0] === c)) return c; const n = navigator.language || ""; return /^en-(US|CA)/i.test(n) ? "USD" : /^en-GB/i.test(n) ? "GBP" : "EUR"; };
+window.openviCurPicker = function(el, onChange){
+  const cur = window.openviCur(), C = window.OPENVI_CURS, k = C.find(x => x[0] === cur);
+  el.classList.add("langpick");
+  el.innerHTML = `<button type="button" class="lp-btn" aria-haspopup="listbox" aria-label="Currency"><b class="cursym">${k[1]}</b><span>${k[0]}</span></button>` +
+    `<ul class="lp-list" role="listbox">${C.map(c => `<li role="option" data-c="${c[0]}" class="${c[0] === cur ? "on" : ""}"><b class="cursym">${c[1]}</b><span>${c[0]} · ${c[2]}</span></li>`).join("")}</ul>`;
+  el.querySelector(".lp-btn").onclick = e => { e.stopPropagation(); document.querySelectorAll(".langpick.open").forEach(x => { if (x !== el) x.classList.remove("open"); }); el.classList.toggle("open"); };
+  el.querySelectorAll(".lp-list li").forEach(li => li.onclick = e => { e.stopPropagation(); el.classList.remove("open"); try { localStorage.setItem("openvi.cur", li.dataset.c); } catch(x) {} onChange(); });
+};
 window.openviLangPicker = function(el, onChange){
   const cur = window.openviLang(), L = window.OPENVI_LANGS;
   el.classList.add("langpick");
   el.innerHTML = `<button type="button" class="lp-btn" aria-haspopup="listbox" aria-label="Language">${openviFlag(L[cur][0])}<span>${L[cur][2]}</span></button>` +
     `<ul class="lp-list" role="listbox">${L.map((l, i) => `<li role="option" data-l="${l[0]}" class="${i === cur ? "on" : ""}">${openviFlag(l[0])}<span>${l[1]}</span></li>`).join("")}</ul>`;
-  el.querySelector(".lp-btn").onclick = e => { e.stopPropagation(); el.classList.toggle("open"); };
+  el.querySelector(".lp-btn").onclick = e => { e.stopPropagation(); document.querySelectorAll(".langpick.open").forEach(x => { if (x !== el) x.classList.remove("open"); }); el.classList.toggle("open"); };
   el.querySelectorAll(".lp-list li").forEach(li => li.onclick = e => {
     e.stopPropagation(); el.classList.remove("open");
     try { localStorage.setItem("openvi.lang", li.dataset.l); } catch(x) {} window.__lang = li.dataset.l; onChange();

@@ -60,9 +60,10 @@
     const links = [["index.html","nav_home","home"],["index.html#features","nav_features","features"],["index.html#news","nav_news","news"],["index.html#downloads","nav_dl","downloads"],["docs.html","nav_docs","docs"],["formatos.html","cat_formats","formats"]];
     h.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="">OpenVI</a>
       <nav class="main" id="mainnav">${links.map(l => `<a href="${l[0]}" class="${l[2] === active ? "on" : ""}" data-i18n="${l[1]}"></a>`).join("")}<a href="https://github.com/rafaelfsilva17/openVI">GitHub</a></nav>
-      <div class="right"><span class="lang" id="lang"></span>${window.OPENVI_DONATE ? `<a class="btn donate small" href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}<a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/openVI/releases/latest" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
+      <div class="right"><span class="lang" id="lang"></span><span id="curpick"></span>${window.OPENVI_DONATE ? `<a class="btn donate small" href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}<a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/openVI/releases/latest" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
     $("menubtn").onclick = () => $("mainnav").classList.toggle("open");
     openviLangPicker($("lang"), onLang);
+    openviCurPicker($("curpick"), onLang || (() => {}));
     fillIcons();
   };
   window.siteFooter = function(){
