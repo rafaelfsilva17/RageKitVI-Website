@@ -22,8 +22,33 @@
     </div>
     <div class="facts" id="facts"></div>
   </div>
-  <div class="shotframe"><img id="heroshot" src="img/app/veiculo.jpg" alt="OpenVI" data-zoom onerror="this.onerror=null;this.src='img/veh/thrax.jpg'"></div>
+  <div class="platbox"><h3 data-i18n="plat_t"></h3>
+    <div class="platrow"><div class="plat xb"><svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Xbox"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M6.2 6.6Q12 10.6 17.8 17.4M17.8 6.6Q12 10.6 6.2 17.4" stroke="#107c10" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></div><div class="nm">Xbox Series X|S<small data-i18n="plat_xb"></small></div><span class="st ok" data-i18n="plat_ok"></span></div>
+    <div class="platrow"><div class="plat ps"><img src="https://cdn.simpleicons.org/playstation/white" alt="PlayStation"></div><div class="nm">PlayStation 5</div><span class="st soon" data-i18n="plat_soon"></span></div>
+    <div class="platrow"><div class="plat pc">PC</div><div class="nm">PC (Windows)<small data-i18n="plat_pc"></small></div><span class="st soon" data-i18n="plat_soon"></span></div>
+  </div>
 </div></div>
+
+<section id="downloads" style="padding-top:34px"><div class="wrap">
+  <div class="kicker" data-i18n="dl_k"></div>
+  <h2 class="title" data-i18n="dl_t"></h2>
+  <p class="lead" data-i18n="dl_l"></p>
+  <div class="dls">
+    <div class="dlc"><h3 data-i18n="port_t"></h3><p data-i18n="port_b"></p><div class="btns">
+      <a class="btn primary small" href="https://github.com/gamingwithhomie/larp/releases/latest" target="_blank" rel="noopener" data-i18n="port_dl"></a>
+      <a class="btn ghost small" href="https://moesuito-dev.github.io/porto-site/" target="_blank" rel="noopener" data-i18n="port_site"></a></div></div>
+    <div class="dlc"><h3>SixM</h3><p data-i18n="sixm_b"></p><div class="btns">
+      <a class="btn primary small" href="https://github.com/rafaelfsilva17/SixM/releases/tag/client-latest" target="_blank" rel="noopener" data-i18n="sixm_client"></a>
+      <a class="btn ghost small" href="https://github.com/rafaelfsilva17/SixM/releases/tag/server-latest" target="_blank" rel="noopener" data-i18n="sixm_server"></a></div></div>
+    <div class="dlc" id="buy"><h3 data-i18n="buy_t"></h3><p data-i18n="buy_b"></p>
+      <div class="store">
+        <label style="font-size:13px;color:var(--muted)"><span data-i18n="buy_region"></span>: <select id="region" class="lang" style="background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 6px"></select></label>
+        <div class="storerow"><div class="plat ps"><img src="https://cdn.simpleicons.org/playstation/white" alt="PlayStation"></div><div><div class="nm">PlayStation 5</div></div><div class="pr" id="pr_ps"></div><a class="btn primary" id="go_ps" target="_blank" rel="noopener" data-i18n="buy_go"></a></div>
+        <div class="storerow"><div class="plat xb"><svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Xbox"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M6.2 6.6Q12 10.6 17.8 17.4M17.8 6.6Q12 10.6 6.2 17.4" stroke="#107c10" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></div><div><div class="nm">Xbox Series X|S</div></div><div class="pr" id="pr_xb"></div><a class="btn primary" id="go_xb" target="_blank" rel="noopener" data-i18n="buy_go"></a></div>
+      </div></div>
+  </div>
+  <div class="donatebox" id="donatebox" hidden><p data-i18n="donate_b"></p><a class="btn donate" id="donatebtn" target="_blank" rel="noopener" data-i18n="donate"></a></div>
+</div></section>
 
 <section style="padding-top:20px"><div class="wrap">
   <form class="gsearch" id="gs" autocomplete="off">
@@ -47,13 +72,6 @@
   </div>
 </div></section>
 
-<section id="shots"><div class="wrap">
-  <div class="kicker" data-i18n="shots_k"></div>
-  <h2 class="title" data-i18n="shots_t"></h2>
-  <p class="lead" data-i18n="shots_l"></p>
-  <div class="gallery" id="gallery"></div>
-</div></section>
-
 <section id="news" class="alt"><div class="wrap">
   <div class="kicker" data-i18n="news_k"></div>
   <h2 class="title" data-i18n="news_t"></h2>
@@ -61,32 +79,11 @@
   <p style="margin-top:18px"><a href="https://github.com/rafaelfsilva17/openVI/blob/main/CHANGELOG.md" data-i18n="news_more"></a></p>
 </div></section>
 
-<section id="downloads"><div class="wrap">
-  <div class="kicker" data-i18n="dl_k"></div>
-  <h2 class="title" data-i18n="dl_t"></h2>
-  <p class="lead" data-i18n="dl_l"></p>
-  <div class="dls">
-    <div class="dlc"><h3 data-i18n="port_t"></h3><p data-i18n="port_b"></p><div class="btns">
-      <a class="btn primary small" href="https://github.com/gamingwithhomie/larp/releases/latest" target="_blank" rel="noopener" data-i18n="port_dl"></a>
-      <a class="btn ghost small" href="https://moesuito-dev.github.io/porto-site/" target="_blank" rel="noopener" data-i18n="port_site"></a></div></div>
-    <div class="dlc"><h3>SixM</h3><p data-i18n="sixm_b"></p><div class="btns">
-      <a class="btn primary small" href="https://github.com/rafaelfsilva17/SixM/releases/tag/client-latest" target="_blank" rel="noopener" data-i18n="sixm_client"></a>
-      <a class="btn ghost small" href="https://github.com/rafaelfsilva17/SixM/releases/tag/server-latest" target="_blank" rel="noopener" data-i18n="sixm_server"></a></div></div>
-    <div class="dlc" id="buy"><h3 data-i18n="buy_t"></h3><p data-i18n="buy_b"></p>
-      <div class="store">
-        <label style="font-size:13px;color:var(--muted)"><span data-i18n="buy_region"></span>: <select id="region" class="lang" style="background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 6px"></select></label>
-        <div class="storerow"><div class="plat ps">PS</div><div><div class="nm">PlayStation 5</div></div><div class="pr" id="pr_ps"></div><a class="btn primary" id="go_ps" target="_blank" rel="noopener" data-i18n="buy_go"></a></div>
-        <div class="storerow"><div class="plat xb">XB</div><div><div class="nm">Xbox Series X|S</div></div><div class="pr" id="pr_xb"></div><a class="btn primary" id="go_xb" target="_blank" rel="noopener" data-i18n="buy_go"></a></div>
-      </div></div>
-  </div>
-</div></section>
-
 <footer class="foot"></footer>
 
 <script src="i18n.js"></script>
 <script src="site.js"></script>
 <script>
-const SHOTS = [["veiculo","ft2_t"],["animacoes","ft4_t"],["mapa","ft3_t"],["main","ft1_t"],["pesquisa","open_app"],["scripts","ft6_t"]];
 const NEWS = [["5.19","n11"],["5.17–5.19","n1"],["5.18","n2"],["5.18","n3"],["5.18","n4"],["5.18","n5"],["5.17","n6"],["5.17–5.18","n7"],["5.18","n8"],["5.17","n9"],["5.17","n10"]];
 const REGIONS = {PT:["pt-pt","pt-PT"],US:["en-us","en-US"],GB:["en-gb","en-GB"],ES:["es-es","es-ES"],FR:["fr-fr","fr-FR"],DE:["de-de","de-DE"]};
 const LANG_REGION = ["PT","US","ES","FR","DE"];
@@ -124,8 +121,8 @@ async function loadXbox(r){
 function draw(){
   siteHeader("home", draw); siteFooter(); applyI18n();
   $("dlver").textContent = release ? T("version") + " " + release.tag + " · " + T("win") : T("win");
-  $("facts").innerHTML = [["271","f_veh"],["761 813","f_anim"],["2 713","f_peds"],["5","f_langs"]].map(f => `<div><b>${f[0]}</b>${T(f[1])}</div>`).join("");
-  $("gallery").innerHTML = SHOTS.map(s => `<figure><img loading="lazy" src="img/app/${s[0]}.jpg" alt="" data-zoom onerror="this.closest('figure').remove()"><figcaption>${T(s[1])}</figcaption></figure>`).join("");
+  $("facts").innerHTML = [["271","f_veh"],["761 813","f_anim"],["2 713","f_peds"]].map(f => `<div><b>${f[0]}</b>${T(f[1])}</div>`).join("");
+  if (window.OPENVI_DONATE) { $("donatebox").hidden = false; $("donatebtn").href = window.OPENVI_DONATE; }
   $("newslist").innerHTML = NEWS.map(n => `<div class="newsitem"><span class="ver">${T("version")} ${n[0]}</span><h3>${T(n[1] + "_t")}</h3><p>${T(n[1] + "_b")}</p></div>`).join("");
   if (!region) { let r = null; try { r = localStorage.getItem("openvi.region"); } catch(e) {} region = REGIONS[r] ? r : LANG_REGION[openviLang()]; }
   $("region").innerHTML = Object.keys(REGIONS).map(r => `<option ${r === region ? "selected" : ""}>${r}</option>`).join("");

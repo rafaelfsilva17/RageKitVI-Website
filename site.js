@@ -2,6 +2,8 @@
 (function(){
   const $ = id => document.getElementById(id);
   window.$ = $;
+  // Link de donativos (Ko-fi, PayPal, GitHub Sponsors…). Vazio = os botões "Apoiar o projeto" ficam escondidos.
+  window.OPENVI_DONATE = "";
   window.esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 
   // Link para a app: openvi://pesquisa?q=… / openvi://abrir?caminho=… / openvi://abrir?hash=0x…
@@ -58,14 +60,14 @@
     const links = [["index.html","nav_home","home"],["index.html#features","nav_features","features"],["index.html#news","nav_news","news"],["index.html#downloads","nav_dl","downloads"],["docs.html","nav_docs","docs"],["formatos.html","cat_formats","formats"]];
     h.innerHTML = `<div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="">OpenVI</a>
       <nav class="main" id="mainnav">${links.map(l => `<a href="${l[0]}" class="${l[2] === active ? "on" : ""}" data-i18n="${l[1]}"></a>`).join("")}<a href="https://github.com/rafaelfsilva17/openVI">GitHub</a></nav>
-      <div class="right"><span class="lang" id="lang"></span><a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/openVI/releases/latest" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
+      <div class="right"><span class="lang" id="lang"></span>${window.OPENVI_DONATE ? `<a class="btn donate small" href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}<a class="btn primary small dlh" href="https://github.com/rafaelfsilva17/openVI/releases/latest" data-i18n="dl_short"></a><button class="menu-btn" id="menubtn" aria-label="Menu">${icon("menu")}</button></div></div>`;
     $("menubtn").onclick = () => $("mainnav").classList.toggle("open");
     openviLangPicker($("lang"), onLang);
     fillIcons();
   };
   window.siteFooter = function(){
     const f = document.querySelector("footer.foot");
-    f.innerHTML = `<div class="wrap"><img src="logo.png" alt="" width="26" height="26"><span data-i18n="footer"></span><div class="links"><a href="https://github.com/rafaelfsilva17/openVI">GitHub</a><a href="docs.html" data-i18n="nav_docs"></a><a href="formatos.html" data-i18n="cat_formats"></a></div></div>`;
+    f.innerHTML = `<div class="wrap"><img src="logo.png" alt="" width="26" height="26"><span data-i18n="footer"></span><div class="links"><a href="https://github.com/rafaelfsilva17/openVI">GitHub</a><a href="docs.html" data-i18n="nav_docs"></a><a href="formatos.html" data-i18n="cat_formats"></a>${window.OPENVI_DONATE ? `<a href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}</div></div>`;
   };
 
   // Lightbox das capturas

@@ -84,6 +84,14 @@ window.OPENVI_I18N = {
  sixm_b:["Multijogador ao estilo do FiveM: launcher com servidores, voz por proximidade, scripts Lua e menu F11.","FiveM-style multiplayer: launcher with servers, proximity voice, Lua scripts and F11 menu.","Multijugador al estilo de FiveM: launcher con servidores, voz por proximidad, scripts Lua y menú F11.","Multijoueur façon FiveM : launcher avec serveurs, voix de proximité, scripts Lua et menu F11.","Multiplayer im FiveM-Stil: Launcher mit Servern, Näherungs-Voice, Lua-Skripte und F11-Menü."],
  sixm_client:["Launcher (jogadores)","Launcher (players)","Launcher (jugadores)","Launcher (joueurs)","Launcher (Spieler)"],
  sixm_server:["Servidor","Server","Servidor","Serveur","Server"],
+ // ---------- plataformas e apoio ----------
+ plat_t:["Plataformas","Platforms","Plataformas","Plateformes","Plattformen"],
+ plat_ok:["Disponível","Available","Disponible","Disponible","Verfügbar"],
+ plat_soon:["Em breve","Coming soon","Próximamente","Bientôt","Demnächst"],
+ plat_xb:["Ficheiros do jogo v1.0.2.1","Game files v1.0.2.1","Archivos del juego v1.0.2.1","Fichiers du jeu v1.0.2.1","Spieldateien v1.0.2.1"],
+ plat_pc:["Quando o jogo sair para PC","When the game comes to PC","Cuando el juego salga en PC","Quand le jeu sortira sur PC","Wenn das Spiel für PC erscheint"],
+ donate:["Apoiar o projeto","Support the project","Apoyar el proyecto","Soutenir le projet","Projekt unterstützen"],
+ donate_b:["O OpenVI é gratuito e de código aberto. Se te ajuda nos teus mods, podes apoiar o desenvolvimento com um donativo.","OpenVI is free and open source. If it helps with your mods, you can support its development with a donation.","OpenVI es gratuito y de código abierto. Si te ayuda con tus mods, puedes apoyar el desarrollo con una donación.","OpenVI est gratuit et open source. S'il t'aide pour tes mods, tu peux soutenir son développement par un don.","OpenVI ist kostenlos und Open Source. Wenn es dir bei deinen Mods hilft, kannst du die Entwicklung mit einer Spende unterstützen."],
  // ---------- comprar ----------
  buy_t:["Comprar o jogo","Buy the game","Comprar el juego","Acheter le jeu","Spiel kaufen"],
  buy_b:["Preço da edição normal nas lojas oficiais, para a tua região.","Standard edition price on the official stores, for your region.","Precio de la edición estándar en las tiendas oficiales, para tu región.","Prix de l'édition standard sur les boutiques officielles, pour ta région.","Preis der Standard-Edition in den offiziellen Stores, für deine Region."],
@@ -171,9 +179,25 @@ window.OPENVI_I18N = {
 };
 window.openviLang = function(){ let l = window.__lang || null; if (!l) try { l = localStorage.getItem("openvi.lang"); } catch(e) {} if (!l) l = (navigator.language || "pt").slice(0,2); const i = window.OPENVI_LANGS.findIndex(x => x[0] === l); return i < 0 ? 0 : i; };
 window.T = function(k, vars){ const v = window.OPENVI_I18N[k]; let s = v ? v[window.openviLang()] : k; if (vars) for (const n in vars) s = s.split("{" + n + "}").join(vars[n]); return s; };
+// Bandeiras desenhadas em SVG (os emojis de bandeira não aparecem no Windows). Inglês = Reino Unido.
+window.OPENVI_FLAGS = {
+  pt: '<rect width="30" height="20" fill="#f00"/><rect width="12" height="20" fill="#060"/><circle cx="12" cy="10" r="4.6" fill="#fc0"/><path d="M10 7.3h4v3.9a2 2 0 0 1-4 0z" fill="#fff" stroke="#f00" stroke-width="1"/>',
+  en: '<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>',
+  es: '<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
+  fr: '<rect width="30" height="20" fill="#ce1126"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/>',
+  de: '<rect width="30" height="20" fill="#ffce00"/><rect width="30" height="13.34" fill="#d00"/><rect width="30" height="6.67" fill="#000"/>'
+};
+window.openviFlag = c => `<svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${window.OPENVI_FLAGS[c] || ""}</svg>`;
 window.openviLangPicker = function(el, onChange){
-  const cur = window.openviLang();
-  el.innerHTML = `<select aria-label="Language">${window.OPENVI_LANGS.map((l, i) => `<option value="${l[0]}" ${i === cur ? "selected" : ""}>${l[2]} · ${l[1]}</option>`).join("")}</select>`;
-  el.querySelector("select").onchange = e => { try { localStorage.setItem("openvi.lang", e.target.value); } catch(x) {} window.__lang = e.target.value; onChange(); };
+  const cur = window.openviLang(), L = window.OPENVI_LANGS;
+  el.classList.add("langpick");
+  el.innerHTML = `<button type="button" class="lp-btn" aria-haspopup="listbox" aria-label="Language">${openviFlag(L[cur][0])}<span>${L[cur][2]}</span></button>` +
+    `<ul class="lp-list" role="listbox">${L.map((l, i) => `<li role="option" data-l="${l[0]}" class="${i === cur ? "on" : ""}">${openviFlag(l[0])}<span>${l[1]}</span></li>`).join("")}</ul>`;
+  el.querySelector(".lp-btn").onclick = e => { e.stopPropagation(); el.classList.toggle("open"); };
+  el.querySelectorAll(".lp-list li").forEach(li => li.onclick = e => {
+    e.stopPropagation(); el.classList.remove("open");
+    try { localStorage.setItem("openvi.lang", li.dataset.l); } catch(x) {} window.__lang = li.dataset.l; onChange();
+  });
+  if (!window.__lpDoc) { window.__lpDoc = true; document.addEventListener("click", () => document.querySelectorAll(".langpick.open").forEach(x => x.classList.remove("open"))); }
 };
 window.applyI18n = function(){ document.documentElement.lang = window.OPENVI_LANGS[window.openviLang()][0]; document.querySelectorAll("[data-i18n]").forEach(e => e.innerHTML = T(e.dataset.i18n)); document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = T(e.dataset.i18nPh)); };
