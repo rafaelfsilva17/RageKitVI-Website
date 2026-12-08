@@ -32,7 +32,7 @@
 <script src="site.js"></script>
 <script src="data.js"></script>
 <script>
-const D = window.OPENVI_DATA || {names:[], catalog:[], images:[], peds:[], animPreviews:[]};
+const D = window.RAGEKITVI_DATA || {names:[], catalog:[], images:[], peds:[], animPreviews:[]};
 const PAGE = 120;
 const VIEWS = ["vehicles","presets","weapons","peds","anims","objects","where"];
 const CAT = {vehicles:"Veículos", presets:"Presets", weapons:"Armas", objects:"Objetos"};
@@ -80,7 +80,7 @@ function go(h){
 }
 window.addEventListener("hashchange", () => go(location.hash.slice(1)));
 $("gs").onsubmit = e => { e.preventDefault(); location.hash = "search=" + encodeURIComponent($("gq").value.trim()); };
-$("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(openviUrl("q", q)); else $("gq").focus(); };
+$("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(ragekitviUrl("q", q)); else $("gq").focus(); };
 
 function render(){
   siteHeader("docs", render); siteFooter(); applyI18n(); side();
@@ -101,22 +101,22 @@ function nameCard(n, v){
   return `<div class="card"><div class="thumb">${pic(im, ICON[v])}${n.Class && v !== "presets" ? `<span class="tag r">${esc(n.Class)}</span>` : ""}${v === "presets" && n.Class ? `<span class="tag">${T("base_model")}: ${esc(n.Class)}</span>` : ""}</div>
     <div class="cbody"><h3>${esc(n.Text)}</h3><div class="meta"><span>${n.Signed}</span> · ${n.Hex}</div>
     <div class="src" title="${esc((n.Sources || []).join("\n"))}">${esc((n.Sources || [])[0] || "")}</div>
-    <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
+    <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(ragekitviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
 }
 function pedCard(p){
   const im = img("ped", p.hex.toLowerCase()), title = p.name || "0x" + p.hex, ty = p.type === "gen_male" || p.type === "gen_female" ? T(p.type) : p.type;
   return `<div class="card"><div class="thumb">${pic(im, ICON.peds)}<span class="tag">${esc(ty || "")}</span><span class="tag r">${esc(p.species || "")}</span></div>
     <div class="cbody"><h3>${esc(title)}</h3><div class="meta"><span>${parseInt(p.hex, 16) | 0}</span> · 0x${p.hex} · ${p.outfits} ${T("outfits")}</div>
-    <div class="cbtns"><button data-copy="0x${p.hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("hash", "0x" + p.hex))}">${T("open_short")}</a></div></div></div>`;
+    <div class="cbtns"><button data-copy="0x${p.hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(ragekitviUrl("hash", "0x" + p.hex))}">${T("open_short")}</a></div></div></div>`;
 }
 function pedNameCard(n){
   return `<div class="card"><div class="thumb">${ICON.peds}</div><div class="cbody"><h3>${esc(n.Text)}</h3><div class="meta"><span>${n.Signed}</span> · ${n.Hex}</div><div class="src">${esc((n.Sources || [])[0] || "")}</div>
-    <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
+    <div class="cbtns"><button data-copy="${esc(n.Text)}">${T("copyname")}</button><button data-copy="${n.Hex}">${T("copyhash")}</button><a class="open" href="#" data-open="${esc(ragekitviUrl("q", n.Text))}">${T("open_short")}</a></div></div></div>`;
 }
 function animCard(a){
   return `<div class="card"><div class="thumb">${pic({w:"img/anim/" + a.id + ".webp"}, ICON.anims, true)}</div>
     <div class="cbody"><h3>${esc(a.clip)}</h3><div class="meta">${esc(a.dict)}</div><div class="meta"><span>${a.frames}</span> ${T("frames")} · ${a.dur.toFixed(2)} s</div>
-    <div class="cbtns"><button data-copy="${esc(a.clip)}">${T("copyclip")}</button><button data-copy="${esc(a.dict)}">${T("copydict")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", a.clip))}">${T("open_short")}</a></div></div></div>`;
+    <div class="cbtns"><button data-copy="${esc(a.clip)}">${T("copyclip")}</button><button data-copy="${esc(a.dict)}">${T("copydict")}</button><a class="open" href="#" data-open="${esc(ragekitviUrl("q", a.clip))}">${T("open_short")}</a></div></div></div>`;
 }
 function pager(el, pages, cur, set){
   if (pages <= 1) { el.innerHTML = ""; return; }
@@ -175,7 +175,7 @@ async function animChunk(i){
 function animRow(r){
   const dict = AX.dicts[r[1]] || "";
   return `<tr><td class="m nm">${esc(r[0])}</td><td class="m" style="color:var(--muted)">${esc(dict)}</td><td>${r[2]}</td><td>${(r[3] / 100).toFixed(2)} s</td><td>${r[4] === "c" ? T("clip") : T("anim")}</td>
-    <td class="act"><span class="cbtns" style="padding:0"><button data-copy="${esc(r[0])}">${T("copyclip")}</button><button data-copy="${esc(dict)}">${T("copydict")}</button><a class="open" href="#" data-open="${esc(openviUrl("q", r[0]))}">${T("open_short")}</a></span></td></tr>`;
+    <td class="act"><span class="cbtns" style="padding:0"><button data-copy="${esc(r[0])}">${T("copyclip")}</button><button data-copy="${esc(dict)}">${T("copydict")}</button><a class="open" href="#" data-open="${esc(ragekitviUrl("q", r[0]))}">${T("open_short")}</a></span></td></tr>`;
 }
 let animTok = 0;
 async function anims(){
@@ -230,7 +230,7 @@ function where(){
   $("range").innerHTML = `<span>${L.length.toLocaleString()}</span><span><span class="ok">${icon("check")}</span> ${T("exact")}</span>`;
   $("grid").innerHTML = `<div style="overflow-x:auto"><table class="t"><thead><tr><th>${T("col_path")}</th><th>${T("col_cat")}</th><th>${T("col_arc")}</th><th>${T("col_kind")}</th><th></th></tr></thead><tbody>` +
     L.slice(from, from + P).map(e => `<tr><td class="m">${esc(e.Path)}</td><td>${esc(T("cat_" + e.Category))}</td><td class="m">${e.Exact ? '<span class="ok">' + icon("check") + ' ' + esc(e.Exact) + "</span>" : esc(e.Archive)}</td><td class="m" style="color:var(--muted)">${esc(e.Kind || "")}</td>
-      <td class="act"><span class="cbtns" style="padding:0"><a class="open" href="#" data-open="${esc(e.Exact ? openviUrl("path", e.Exact) : openviUrl("q", e.Path.split("/").pop()))}">${T("open_short")}</a></span></td></tr>`).join("") + "</tbody></table></div>";
+      <td class="act"><span class="cbtns" style="padding:0"><a class="open" href="#" data-open="${esc(e.Exact ? ragekitviUrl("path", e.Exact) : ragekitviUrl("q", e.Path.split("/").pop()))}">${T("open_short")}</a></span></td></tr>`).join("") + "</tbody></table></div>";
   pager($("pager"), pages, page, p => { page = p; where(); });
 }
 
@@ -244,7 +244,7 @@ function search(){
   PREV.forEach(a => { if (match(a.clip, q) || match(a.dict, q)) L.push({a}); });
   L.sort((x, y) => { const ix = (x.n && img("veh", x.n.Text)) || (x.p && img("ped", x.p.hex.toLowerCase())) || x.a ? 1 : 0, iy = (y.n && img("veh", y.n.Text)) || (y.p && img("ped", y.p.hex.toLowerCase())) || y.a ? 1 : 0; return iy - ix; });
   paged(L, x => x.a ? animCard(x.a) : x.p ? pedCard(x.p) : x.v === "pedname" ? pedNameCard(x.n) : nameCard(x.n, x.v), search);
-  $("more").innerHTML = `<p style="color:var(--muted)"><a href="#anims" id="toanims">${T("cat_anims")}: ${T("all_anims")} (${count("anims").toLocaleString()}) →</a> · <a href="#" data-open="${esc(openviUrl("q", q))}">${T("open_app")}</a></p>`;
+  $("more").innerHTML = `<p style="color:var(--muted)"><a href="#anims" id="toanims">${T("cat_anims")}: ${T("all_anims")} (${count("anims").toLocaleString()}) →</a> · <a href="#" data-open="${esc(ragekitviUrl("q", q))}">${T("open_app")}</a></p>`;
   $("toanims").onclick = e => { e.preventDefault(); animMode = "all"; query = q; location.hash = "anims"; setTimeout(() => { query = q; const i = $("q"); if (i) { i.value = q; } anims(); }, 0); };
 }
 go(location.hash.slice(1));

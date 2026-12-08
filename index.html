@@ -22,7 +22,7 @@
       <a class="btn donate big" id="donatehero" target="_blank" rel="noopener" hidden><span data-i18n="donate"></span></a>
       <a class="btn ghost big" id="docshero" href="docs.html" data-i18n="nav_docs"></a>
     </div>
-    <div class="meta"><span data-i18n="req"></span><span class="dot"></span><a href="#news" data-i18n="rel_notes"></a></div>
+    <div class="meta"><span data-i18n="req"></span></div>
     <div class="facts" id="facts"></div>
   </div>
   <div class="platbox"><h3 data-i18n="plat_t"></h3>
@@ -43,17 +43,6 @@
     <div class="feature"><div class="ic" data-icon="figure"></div><h3 data-i18n="ft4_t"></h3><p data-i18n="ft4_b"></p></div>
     <div class="feature"><div class="ic" data-icon="shirt"></div><h3 data-i18n="ft5_t"></h3><p data-i18n="ft5_b"></p></div>
     <div class="feature"><div class="ic" data-icon="media"></div><h3 data-i18n="ft6_t"></h3><p data-i18n="ft6_b"></p></div>
-  </div>
-</div></section>
-
-<section id="news"><div class="wrap">
-  <div class="kicker" data-i18n="news_k"></div>
-  <div class="release">
-    <div class="relhead"><h2 class="title">RageKitVI 5.21</h2><span class="relbadge" id="relbadge"></span></div>
-    <p class="lead" data-i18n="rel_l"></p>
-    <ul class="rel-list" id="rellist"></ul>
-    <button class="btn ghost small" type="button" id="clbtn" aria-expanded="false" aria-controls="changelog"><span id="cllabel" data-i18n="news_more"></span></button>
-    <div class="changelog" id="changelog" hidden></div>
   </div>
 </div></section>
 
@@ -99,10 +88,10 @@
 <script src="i18n.js"></script>
 <script src="site.js"></script>
 <script>
-const REL = ["r1","r2","r3","r4","r5","r6"], FAQ = ["1","2","3","4","5"];
+const FAQ = ["1","2","3","4","5"];
 const REGIONS = {PT:["pt-pt","pt-PT"],US:["en-us","en-US"],GB:["en-gb","en-GB"],ES:["es-es","es-ES"],FR:["fr-fr","fr-FR"],DE:["de-de","de-DE"]};
 // Região da loja a partir da moeda escolhida no cabeçalho (EUR: país da língua; inglês com EUR → PT).
-function regionFor(){ const c = openviCur(); if (c === "USD") return "US"; if (c === "GBP") return "GB"; return ({pt:"PT",es:"ES",fr:"FR",de:"DE"})[OPENVI_LANGS[openviLang()][0]] || "PT"; }
+function regionFor(){ const c = ragekitviCur(); if (c === "USD") return "US"; if (c === "GBP") return "GB"; return ({pt:"PT",es:"ES",fr:"FR",de:"DE"})[RAGEKITVI_LANGS[ragekitviLang()][0]] || "PT"; }
 let release = null, prices = null, xboxLive = {}, region = null;
 
 function fmtPrice(v, cur){ try { return new Intl.NumberFormat(REGIONS[region][1], {style:"currency", currency:cur}).format(v); } catch(e) { return v + " " + cur; } }
@@ -138,34 +127,17 @@ function draw(){
   siteHeader("home", draw); siteFooter(); applyI18n();
   $("dlver").textContent = release ? T("version") + " " + release.tag + " · " + T("win") : T("win");
   $("facts").innerHTML = [["271","f_veh"],["761 813","f_anim"],["2 713","f_peds"]].map(f => `<div><b>${f[0]}</b>${T(f[1])}</div>`).join("");
-  if (window.OPENVI_DONATE) {
-    $("donatebox").hidden = false; $("donatebtn").href = window.OPENVI_DONATE;
-    $("donatehero").hidden = false; $("donatehero").href = window.OPENVI_DONATE; $("docshero").hidden = true;
+  if (window.RAGEKITVI_DONATE) {
+    $("donatebox").hidden = false; $("donatebtn").href = window.RAGEKITVI_DONATE;
+    $("donatehero").hidden = false; $("donatehero").href = window.RAGEKITVI_DONATE; $("docshero").hidden = true;
   }
-  $("relbadge").textContent = release && release.tag === "5.21" ? T("rel_date") : T("rel_next");
-  $("rellist").innerHTML = REL.map(r => `<li>${icon("check")}<div><b>${T(r + "_t")}</b></div></li>`).join("");
   $("faqlist").innerHTML = FAQ.map(n => `<details><summary>${T("q" + n)}</summary><p>${T("a" + n)}</p></details>`).join("");
   region = regionFor(); if (!xboxLive[region]) loadXbox(region);
   drawPrices();
-  if (typeof clOpen !== "undefined" && clOpen) { $("changelog").hidden = false; $("cllabel").textContent = T("cl_hide"); drawChangelog(); }
 }
-// Lista de alterações completa, na própria página (changelog.js só é carregado ao abrir).
-let clOpen = false;
-function drawChangelog(){
-  const C = window.OPENVI_CHANGELOG; if (!C) return;
-  const note = openviLang() !== 0 ? `<p class="clnote">${T("cl_note")}</p>` : "";
-  $("changelog").innerHTML = note + `<div class="clgrid">${C.map(v => `<div class="clver"><h4>${T("version")} ${esc(v.v)}</h4><ul>${v.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`).join("")}</div>`;
-}
-function toggleChangelog(){
-  clOpen = !clOpen; $("changelog").hidden = !clOpen; $("clbtn").setAttribute("aria-expanded", clOpen);
-  $("cllabel").textContent = T(clOpen ? "cl_hide" : "news_more");
-  if (clOpen && !window.OPENVI_CHANGELOG) { const sc = document.createElement("script"); sc.src = "changelog.js"; sc.onload = drawChangelog; document.body.appendChild(sc); $("changelog").innerHTML = `<p class="clnote">…</p>`; }
-  else if (clOpen) drawChangelog();
-}
-$("clbtn").onclick = toggleChangelog;
-if (location.hash === "#changelog") { toggleChangelog(); setTimeout(() => $("news").scrollIntoView(), 300); }
+
 $("gs").onsubmit = e => { e.preventDefault(); const q = $("gq").value.trim(); location.href = "docs.html#search=" + encodeURIComponent(q); };
-$("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(openviUrl("q", q)); else $("gq").focus(); };
+$("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(ragekitviUrl("q", q)); else $("gq").focus(); };
 draw();
 fetch("https://api.github.com/repos/rafaelfsilva17/RageKitVI/releases/latest").then(r => r.ok ? r.json() : null).then(j => {
   if (!j) return; const exe = (j.assets || []).find(a => /\.(exe|zip)$/i.test(a.name));

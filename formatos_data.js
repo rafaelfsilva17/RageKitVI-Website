@@ -1,5 +1,5 @@
 // Gerado a partir de docs/FORMATOS.md (RageKitVI 5.19). Não editar à mão sem atualizar a fonte.
-window.OPENVI_FORMATS = [
+window.RAGEKITVI_FORMATS = [
  // ───────────── ARQUIVOS ─────────────
  { id:"rpf", group:"arquivos",
    title:["RPF9 (arquivos)","RPF9 (archives)","RPF9 (archivos)","RPF9 (archives)","RPF9 (Archive)"],

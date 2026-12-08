@@ -1,6 +1,6 @@
 // RageKitVI — traduções do site (as mesmas línguas da app: Português, English, Español, Français, Deutsch).
-window.OPENVI_LANGS = [["pt","Português","PT"],["en","English","EN"],["es","Español","ES"],["fr","Français","FR"],["de","Deutsch","DE"]];
-window.OPENVI_I18N = {
+window.RAGEKITVI_LANGS = [["pt","Português","PT"],["en","English","EN"],["es","Español","ES"],["fr","Français","FR"],["de","Deutsch","DE"]];
+window.RAGEKITVI_I18N = {
  // ---------- geral ----------
  tagline:["Ferramenta de mods do GTA VI","GTA VI modding tool","Herramienta de mods de GTA VI","Outil de modding pour GTA VI","Modding-Tool für GTA VI"],
  nav_home:["Início","Home","Inicio","Accueil","Start"],
@@ -218,38 +218,38 @@ window.OPENVI_I18N = {
  fm_i:["INFERIDO","INFERRED","INFERIDO","DÉDUIT","ABGELEITET"],
  fm_full:["Documento técnico completo (português)","Full technical document (Portuguese)","Documento técnico completo (portugués)","Document technique complet (portugais)","Vollständiges technisches Dokument (Portugiesisch)"]
 };
-window.openviLang = function(){ let l = window.__lang || null; if (!l) try { l = localStorage.getItem("openvi.lang"); } catch(e) {} if (!l) l = (navigator.language || "pt").slice(0,2); const i = window.OPENVI_LANGS.findIndex(x => x[0] === l); return i < 0 ? 0 : i; };
-window.T = function(k, vars){ const v = window.OPENVI_I18N[k]; let s = v ? v[window.openviLang()] : k; if (vars) for (const n in vars) s = s.split("{" + n + "}").join(vars[n]); return s; };
+window.ragekitviLang = function(){ let l = window.__lang || null; if (!l) try { l = localStorage.getItem("ragekitvi.lang"); } catch(e) {} if (!l) l = (navigator.language || "pt").slice(0,2); const i = window.RAGEKITVI_LANGS.findIndex(x => x[0] === l); return i < 0 ? 0 : i; };
+window.T = function(k, vars){ const v = window.RAGEKITVI_I18N[k]; let s = v ? v[window.ragekitviLang()] : k; if (vars) for (const n in vars) s = s.split("{" + n + "}").join(vars[n]); return s; };
 // Bandeiras desenhadas em SVG (os emojis de bandeira não aparecem no Windows). Inglês = Reino Unido.
-window.OPENVI_FLAGS = {
+window.RAGEKITVI_FLAGS = {
   pt: '<rect width="30" height="20" fill="#f00"/><rect width="12" height="20" fill="#060"/><circle cx="12" cy="10" r="4.6" fill="#fc0"/><path d="M10 7.3h4v3.9a2 2 0 0 1-4 0z" fill="#fff" stroke="#f00" stroke-width="1"/>',
   en: '<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>',
   es: '<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
   fr: '<rect width="30" height="20" fill="#ce1126"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/>',
   de: '<rect width="30" height="20" fill="#ffce00"/><rect width="30" height="13.34" fill="#d00"/><rect width="30" height="6.67" fill="#000"/>'
 };
-window.openviFlag = c => `<svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${window.OPENVI_FLAGS[c] || ""}</svg>`;
+window.ragekitviFlag = c => `<svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${window.RAGEKITVI_FLAGS[c] || ""}</svg>`;
 // Moeda dos preços (escolha no cabeçalho, ao lado da língua).
-window.OPENVI_CURS = [["EUR","€","Euro"],["USD","$","US Dollar"],["GBP","£","Pound sterling"]];
-window.openviCur = function(){ let c = null; try { c = localStorage.getItem("openvi.cur"); } catch(e) {} if (window.OPENVI_CURS.some(x => x[0] === c)) return c; const n = navigator.language || ""; return /^en-(US|CA)/i.test(n) ? "USD" : /^en-GB/i.test(n) ? "GBP" : "EUR"; };
-window.openviCurPicker = function(el, onChange){
-  const cur = window.openviCur(), C = window.OPENVI_CURS, k = C.find(x => x[0] === cur);
+window.RAGEKITVI_CURS = [["EUR","€","Euro"],["USD","$","US Dollar"],["GBP","£","Pound sterling"]];
+window.ragekitviCur = function(){ let c = null; try { c = localStorage.getItem("ragekitvi.cur"); } catch(e) {} if (window.RAGEKITVI_CURS.some(x => x[0] === c)) return c; const n = navigator.language || ""; return /^en-(US|CA)/i.test(n) ? "USD" : /^en-GB/i.test(n) ? "GBP" : "EUR"; };
+window.ragekitviCurPicker = function(el, onChange){
+  const cur = window.ragekitviCur(), C = window.RAGEKITVI_CURS, k = C.find(x => x[0] === cur);
   el.classList.add("langpick");
   el.innerHTML = `<button type="button" class="lp-btn" aria-haspopup="listbox" aria-label="Currency"><b class="cursym">${k[1]}</b><span>${k[0]}</span></button>` +
     `<ul class="lp-list" role="listbox">${C.map(c => `<li role="option" data-c="${c[0]}" class="${c[0] === cur ? "on" : ""}"><b class="cursym">${c[1]}</b><span>${c[0]} · ${c[2]}</span></li>`).join("")}</ul>`;
   el.querySelector(".lp-btn").onclick = e => { e.stopPropagation(); document.querySelectorAll(".langpick.open").forEach(x => { if (x !== el) x.classList.remove("open"); }); el.classList.toggle("open"); };
-  el.querySelectorAll(".lp-list li").forEach(li => li.onclick = e => { e.stopPropagation(); el.classList.remove("open"); try { localStorage.setItem("openvi.cur", li.dataset.c); } catch(x) {} onChange(); });
+  el.querySelectorAll(".lp-list li").forEach(li => li.onclick = e => { e.stopPropagation(); el.classList.remove("open"); try { localStorage.setItem("ragekitvi.cur", li.dataset.c); } catch(x) {} onChange(); });
 };
-window.openviLangPicker = function(el, onChange){
-  const cur = window.openviLang(), L = window.OPENVI_LANGS;
+window.ragekitviLangPicker = function(el, onChange){
+  const cur = window.ragekitviLang(), L = window.RAGEKITVI_LANGS;
   el.classList.add("langpick");
-  el.innerHTML = `<button type="button" class="lp-btn" aria-haspopup="listbox" aria-label="Language">${openviFlag(L[cur][0])}<span>${L[cur][2]}</span></button>` +
-    `<ul class="lp-list" role="listbox">${L.map((l, i) => `<li role="option" data-l="${l[0]}" class="${i === cur ? "on" : ""}">${openviFlag(l[0])}<span>${l[1]}</span></li>`).join("")}</ul>`;
+  el.innerHTML = `<button type="button" class="lp-btn" aria-haspopup="listbox" aria-label="Language">${ragekitviFlag(L[cur][0])}<span>${L[cur][2]}</span></button>` +
+    `<ul class="lp-list" role="listbox">${L.map((l, i) => `<li role="option" data-l="${l[0]}" class="${i === cur ? "on" : ""}">${ragekitviFlag(l[0])}<span>${l[1]}</span></li>`).join("")}</ul>`;
   el.querySelector(".lp-btn").onclick = e => { e.stopPropagation(); document.querySelectorAll(".langpick.open").forEach(x => { if (x !== el) x.classList.remove("open"); }); el.classList.toggle("open"); };
   el.querySelectorAll(".lp-list li").forEach(li => li.onclick = e => {
     e.stopPropagation(); el.classList.remove("open");
-    try { localStorage.setItem("openvi.lang", li.dataset.l); } catch(x) {} window.__lang = li.dataset.l; onChange();
+    try { localStorage.setItem("ragekitvi.lang", li.dataset.l); } catch(x) {} window.__lang = li.dataset.l; onChange();
   });
   if (!window.__lpDoc) { window.__lpDoc = true; document.addEventListener("click", () => document.querySelectorAll(".langpick.open").forEach(x => x.classList.remove("open"))); }
 };
-window.applyI18n = function(){ document.documentElement.lang = window.OPENVI_LANGS[window.openviLang()][0]; document.querySelectorAll("[data-i18n]").forEach(e => e.innerHTML = T(e.dataset.i18n)); document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = T(e.dataset.i18nPh)); };
+window.applyI18n = function(){ document.documentElement.lang = window.RAGEKITVI_LANGS[window.ragekitviLang()][0]; document.querySelectorAll("[data-i18n]").forEach(e => e.innerHTML = T(e.dataset.i18n)); document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = T(e.dataset.i18nPh)); };
