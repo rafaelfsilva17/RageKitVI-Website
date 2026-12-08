@@ -67,8 +67,14 @@
     fillIcons();
   };
   window.siteFooter = function(){
-    const f = document.querySelector("footer.foot");
-    f.innerHTML = `<div class="wrap"><img src="logo.png" alt="" width="26" height="26"><span data-i18n="footer"></span><div class="links"><a href="https://github.com/rafaelfsilva17/openVI">GitHub</a><a href="docs.html" data-i18n="nav_docs"></a><a href="formatos.html" data-i18n="cat_formats"></a>${window.OPENVI_DONATE ? `<a href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : ""}</div></div>`;
+    const f = document.querySelector("footer.foot"), gh = "https://github.com/rafaelfsilva17/openVI";
+    const don = window.OPENVI_DONATE ? `<a href="${esc(window.OPENVI_DONATE)}" target="_blank" rel="noopener" data-i18n="donate"></a>` : "";
+    f.innerHTML = `<div class="wrap"><div class="fcols">
+      <div class="fbrand"><a class="logo" href="index.html"><img src="logo.png" alt="">OpenVI</a><p data-i18n="tagline"></p></div>
+      <div><h4 data-i18n="fc_prod"></h4><a href="${gh}/releases/latest" data-i18n="dl_short"></a><a href="index.html#news" data-i18n="rel_notes"></a><a href="index.html#features" data-i18n="nav_features"></a></div>
+      <div><h4 data-i18n="fc_res"></h4><a href="docs.html" data-i18n="nav_docs"></a><a href="formatos.html" data-i18n="cat_formats"></a><a href="index.html#faq" data-i18n="faq_t"></a></div>
+      <div><h4 data-i18n="fc_proj"></h4><a href="${gh}">GitHub</a><a href="${gh}/blob/main/LICENSE" data-i18n="license"></a>${don}</div>
+    </div><div class="fbottom"><span>© 2026 OpenVI</span><span data-i18n="f_legal"></span></div></div>`;
   };
 
   // Lightbox das capturas
