@@ -123,6 +123,8 @@ window.OPENVI_I18N = {
  fc_proj:["Projeto","Project","Proyecto","Projet","Projekt"],
  f_legal:["Grand Theft Auto VI é uma marca da Rockstar Games. O OpenVI é um projeto independente, sem afiliação com a Rockstar Games ou a Take-Two Interactive, e não inclui ficheiros do jogo.","Grand Theft Auto VI is a trademark of Rockstar Games. OpenVI is an independent project, not affiliated with Rockstar Games or Take-Two Interactive, and includes no game files.","Grand Theft Auto VI es una marca de Rockstar Games. OpenVI es un proyecto independiente, sin afiliación con Rockstar Games ni Take-Two Interactive, y no incluye archivos del juego.","Grand Theft Auto VI est une marque de Rockstar Games. OpenVI est un projet indépendant, non affilié à Rockstar Games ni à Take-Two Interactive, et n'inclut aucun fichier du jeu.","Grand Theft Auto VI ist eine Marke von Rockstar Games. OpenVI ist ein unabhängiges Projekt ohne Verbindung zu Rockstar Games oder Take-Two Interactive und enthält keine Spieldateien."],
  license:["Licença GPL-3.0","GPL-3.0 licence","Licencia GPL-3.0","Licence GPL-3.0","GPL-3.0-Lizenz"],
+ cl_hide:["Esconder a lista","Hide the list","Ocultar la lista","Masquer la liste","Liste ausblenden"],
+ cl_note:["","The change list is only available in Portuguese.","La lista de cambios solo está disponible en portugués.","La liste des modifications n'existe qu'en portugais.","Die Änderungsliste gibt es nur auf Portugiesisch."],
  // ---------- plataformas e apoio ----------
  plat_t:["Plataformas","Platforms","Plataformas","Plateformes","Plattformen"],
  plat_ok:["Disponível","Available","Disponible","Disponible","Verfügbar"],

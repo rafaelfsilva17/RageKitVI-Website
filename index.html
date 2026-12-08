@@ -52,7 +52,8 @@
     <div class="relhead"><h2 class="title">OpenVI 5.21</h2><span class="relbadge" id="relbadge"></span></div>
     <p class="lead" data-i18n="rel_l"></p>
     <ul class="rel-list" id="rellist"></ul>
-    <a class="btn ghost small" href="https://github.com/rafaelfsilva17/openVI/blob/main/CHANGELOG.md" data-i18n="news_more"></a>
+    <button class="btn ghost small" type="button" id="clbtn" aria-expanded="false" aria-controls="changelog"><span id="cllabel" data-i18n="news_more"></span></button>
+    <div class="changelog" id="changelog" hidden></div>
   </div>
 </div></section>
 
@@ -146,7 +147,24 @@ function draw(){
   $("faqlist").innerHTML = FAQ.map(n => `<details><summary>${T("q" + n)}</summary><p>${T("a" + n)}</p></details>`).join("");
   region = regionFor(); if (!xboxLive[region]) loadXbox(region);
   drawPrices();
+  if (typeof clOpen !== "undefined" && clOpen) { $("changelog").hidden = false; $("cllabel").textContent = T("cl_hide"); drawChangelog(); }
 }
+// Lista de alterações completa, na própria página (changelog.js só é carregado ao abrir).
+let clOpen = false;
+function drawChangelog(){
+  const C = window.OPENVI_CHANGELOG; if (!C) return;
+  const note = openviLang() !== 0 ? `<p class="clnote">${T("cl_note")}</p>` : "";
+  $("changelog").innerHTML = note + C.map((v, i) => `<details class="clver"${i === 0 ? " open" : ""}><summary><span class="clv">${T("version")} ${esc(v.v)}</span>${v.t ? `<span class="clt">${esc(v.t)}</span>` : ""}<span class="cln">${v.items.length}</span></summary><ul>${v.items.map(it => `<li>${it.t ? `<b>${it.t}</b>` : ""}${it.b ? `<p>${it.b}</p>` : ""}</li>`).join("")}</ul></details>`).join("");
+}
+function toggleChangelog(){
+  clOpen = !clOpen; $("changelog").hidden = !clOpen; $("clbtn").setAttribute("aria-expanded", clOpen);
+  $("cllabel").textContent = T(clOpen ? "cl_hide" : "news_more");
+  if (clOpen && !window.OPENVI_CHANGELOG) { const sc = document.createElement("script"); sc.src = "changelog.js"; sc.onload = drawChangelog; document.body.appendChild(sc); $("changelog").innerHTML = `<p class="clnote">…</p>`; }
+  else if (clOpen) drawChangelog();
+}
+$("clbtn").onclick = toggleChangelog;
+if (location.hash === "#changelog") { toggleChangelog(); setTimeout(() => $("news").scrollIntoView(), 300); }
+$("changelog").addEventListener("click", e => { const p = e.target.closest && e.target.closest(".clver li p"); if (p) p.classList.toggle("full"); });
 $("gs").onsubmit = e => { e.preventDefault(); const q = $("gq").value.trim(); location.href = "docs.html#search=" + encodeURIComponent(q); };
 $("gopen").onclick = () => { const q = $("gq").value.trim(); if (q) openInApp(openviUrl("q", q)); else $("gq").focus(); };
 draw();
